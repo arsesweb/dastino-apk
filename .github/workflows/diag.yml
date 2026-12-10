@@ -1,0 +1,40 @@
+name: Diagnose build env
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Collect diagnostics
+        run: |
+          {
+            echo '=== env ==='; env | sort
+            echo '=== java ==='; java -version 2>&1
+            echo '=== SDK dirs ==='
+            ls -la "$ANDROID_HOME" 2>&1 || true
+            ls /usr/local/lib/android/sdk 2>&1 || true
+            ls /opt/android-sdk 2>&1 || true
+            echo '=== sdkmanager ==='
+            which sdkmanager 2>&1 || true
+            sdkmanager --version 2>&1 | head -5 || true
+            echo '=== installed pkgs ==='
+            sdkmanager --list_installed 2>&1 | head -40 || true
+          } > diag.txt 2>&1
+          tail -c 60000 diag.txt > diag-tail.txt 2>&1 || true
+          echo done
+
+      - name: Push diagnostics to diag branch
+        run: |
+          git config user.name 'diag-bot'
+          git config user.email 'diag-bot@local'
+          git checkout -B diag
+          git add -f diag.txt diag-tail.txt
+          git commit -m 'diagnostics' || echo 'nothing to commit'
+          git push -f origin diag
