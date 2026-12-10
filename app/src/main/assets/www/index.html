@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dastino</title>
+</head>
+<body>
+<meta name="theme-color" content="#041e1c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="دستینو">
+<link rel="manifest" href="src/manifest.webmanifest">
+<link rel="apple-touch-icon" href="src/img/dastino-logo.jpg">
+<link rel="stylesheet" href="fonts/fonts.css">
+
+
+<div id="app" dir="rtl">
+  <!-- اینترو -->
+  <div id="splash" class="screen">
+    <div class="intro-glow"></div>
+    <div class="splash-inner">
+      <div class="logo-wrap"><img id="splashLogo" src="src/img/dastino-logo.jpg" alt="دستینو"><div class="shine"></div></div>
+      <div class="neon-title">دستینو</div>
+      <div class="tagline-frame"><span class="ts">♠</span><span>جایی که هر دست، یک سرنوشت است</span><span class="ts rd">♥</span></div>
+      <div class="intro-fan"><span>♠</span><span class="rd">♥</span><span>♣</span><span class="rd">♦</span></div>
+      <div class="loadbar"><div id="loadFill"></div></div>
+      <div class="tapenter" id="tapEnter">در حال ورود...</div>
+      <div class="ver">نسخه ۳.۰ • آنلاین و آفلاین هوشمند</div>
+    </div>
+  </div>
+
+  <!-- منو • چیدمان سلطان حکم -->
+  <div id="menu" class="screen home" hidden>
+    <div id="homeTop">
+      <div class="hprofile" id="profChip">
+        <img id="myAvatarTop" src="src/img/av1.jpg" alt="آواتار">
+        <div class="hname"><div class="hnamerow"><b id="myNameTop">بازیکن</b><span class="lvlpill lg0" id="leaguePill">🏆 <b id="leagueTxt">چوبی</b></span></div><div class="lvlbar"><div id="myLvlFill"></div></div></div>
+      </div>
+      <button class="vipshield" id="vipBtn"><span class="lgicon" id="vipIcon">🪵</span><small>لیگ <b id="leagueTop">چوبی</b></small><div class="viplbar"><div id="vipFill" style="width:20%"></div></div><span id="leagueChip" hidden></span></button>
+      <div class="hpills">
+        <div class="hpill"><img src="src/img/coin.jpg" alt="سکه"><b id="coinTop">۰</b><button id="plusCoin" aria-label="سکه بیشتر">+</button></div>
+        <div class="hpill"><span class="gemico">🏆</span><b id="trophyTop">۰</b><button id="plusTroph" aria-label="جام">+</button></div>
+      </div>
+    </div>
+    <div id="homeLogoRow">
+      <button id="dailyBtn" class="giftbox"><svg class="suitcase" viewBox="0 0 64 58" aria-hidden="true"><defs><linearGradient id="scGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8"/><stop offset=".55" stop-color="#ffc93c"/><stop offset="1" stop-color="#b96a00"/></linearGradient><linearGradient id="scDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8a02c"/><stop offset="1" stop-color="#7a4a06"/></linearGradient></defs><path d="M24 14 V9 a5 5 0 0 1 5-5 h6 a5 5 0 0 1 5 5 v5" fill="none" stroke="#7a4a06" stroke-width="4.5" stroke-linecap="round"/><rect x="6" y="13" width="52" height="39" rx="7" fill="url(#scGold)" stroke="#7a4a06" stroke-width="2.5"/><rect x="16" y="13" width="6" height="39" fill="url(#scDark)" opacity=".85"/><rect x="42" y="13" width="6" height="39" fill="url(#scDark)" opacity=".85"/><rect x="6" y="26" width="52" height="3.5" fill="#7a4a06" opacity=".5"/><rect x="15" y="24" width="8" height="10" rx="2" fill="#fff6d8" stroke="#7a4a06" stroke-width="2"/><rect x="41" y="24" width="8" height="10" rx="2" fill="#fff6d8" stroke="#7a4a06" stroke-width="2"/><rect x="10.5" y="16.5" width="5" height="18" rx="2.5" fill="#fff" opacity=".5"/><circle cx="11" cy="47" r="1.8" fill="#7a4a06"/><circle cx="53" cy="47" r="1.8" fill="#7a4a06"/></svg><span class="giftrib">چمدان طلا</span><span class="ddot" id="dailyDot">!</span><small id="dailyTimer"></small></button>
+      <h1 class="gamelogo moon"><svg class="mtTube" viewBox="0 0 320 106" role="img" aria-label="دستینو"><defs><path id="mtArc" d="M30,88 Q160,20 290,88" fill="none"/><filter id="mtBlur6" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="8"/></filter><filter id="mtBlur1" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1"/></filter><linearGradient id="mtSheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6fd8e8"/><stop offset=".5" stop-color="#ffe9a8"/><stop offset="1" stop-color="#f0a0c0"/></linearGradient><radialGradient id="mtPed" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#37e0c8" stop-opacity=".35"/><stop offset=".6" stop-color="#ffd54a" stop-opacity=".12"/><stop offset="1" stop-color="#ffd54a" stop-opacity="0"/></radialGradient></defs><ellipse class="tb-ped" cx="160" cy="100" rx="115" ry="9"/><text class="tb-glowW" aria-hidden="true"><textPath href="#mtArc" startOffset="50%" text-anchor="middle">دستینو</textPath></text><text class="tb-glowC" aria-hidden="true"><textPath href="#mtArc" startOffset="50%" text-anchor="middle">دستینو</textPath></text><text class="tb-glass" filter="url(#mtBlur1)" aria-hidden="true"><textPath href="#mtArc" startOffset="50%" text-anchor="middle">دستینو</textPath></text><text class="tb-shade" dy="2" aria-hidden="true"><textPath href="#mtArc" startOffset="50%" text-anchor="middle">دستینو</textPath></text><text class="tb-body" aria-hidden="true"><textPath href="#mtArc" startOffset="50%" text-anchor="middle">دستینو</textPath></text><text class="tb-core" aria-hidden="true"><textPath href="#mtArc" startOffset="50%" text-anchor="middle">دستینو</textPath></text><text class="tb-hi" dy="-2.6" aria-hidden="true"><textPath href="#mtArc" startOffset="50%" text-anchor="middle">دستینو</textPath></text><g transform="translate(46,50)"><path class="tb-spark sp1" d="M0,-7 C1,-2 2,-1 7,0 C2,1 1,2 0,7 C-1,2 -2,1 -7,0 C-2,-1 -1,-2 0,-7 Z"/></g><g transform="translate(274,50)"><path class="tb-spark sp2" d="M0,-7 C1,-2 2,-1 7,0 C2,1 1,2 0,7 C-1,2 -2,1 -7,0 C-2,-1 -1,-2 0,-7 Z"/></g><g transform="translate(216,18) scale(.7)"><path class="tb-spark sp3" d="M0,-7 C1,-2 2,-1 7,0 C2,1 1,2 0,7 C-1,2 -2,1 -7,0 C-2,-1 -1,-2 0,-7 Z"/></g></svg><span class="logocrown">👑</span></h1>
+    </div>
+    <div id="homeModes">
+      <button class="hbtn hb-play" id="playBtnMain"><span class="hbi">🃏</span>بازی<img class="hbp" src="src/img/court-k2.jpg" alt="شاه"></button>
+      <button class="hbtn hb-dor" id="dorBtn"><span class="hbi">👥</span>دورهمی <small>(حضوری)</small><img class="hbp" src="src/img/court-j2.jpg" alt="سرباز"></button>
+      <button class="hbtn hb-private" id="friendBtn"><span class="hbi">⚔️</span>بازی اختصاصی<img class="hbp" src="src/img/court-q2.jpg" alt="بی‌بی"></button>
+    </div>
+    <div id="homeSide">
+      <div class="hcol"><button class="hcircle" id="hallBtn">🏆</button><span>تالار افتخار</span><button class="hcircle" id="inviteBtn">👥</button><span>دعوت دوستان</span></div>
+      <button class="ribbonbtn" id="dailyRibbon"><i>🪙</i>سکه روزانه</button>
+      <div class="hcol"><button class="hcircle" id="friendsBtn">👥</button><span>دوستان من</span><button class="hcircle" id="setBtn">⚙️</button><span>تنظیمات</span></div>
+    </div>
+    <div id="homeBottom">
+      <button id="shopBtn2"><i>🛒</i><span>فروشگاه</span></button>
+      <button id="profBtn2"><i>👤</i><span>پروفایل</span></button>
+      <button id="unionBtn"><i>🤝</i><span>اتحاد</span></button>
+      <button id="boardBtn2"><i>📊</i><span>رده بندی</span></button>
+    </div>
+  </div>
+  <div id="mode" class="screen homemode" hidden>
+    <div class="modetop"><button id="modeBack" aria-label="بازگشت"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><h2>شروع بازی</h2><span class="modelg" id="modeLeague">🏆 لیگ چوبی</span></div>
+    <button class="hmode m-online" id="mOnline"><img src="src/img/court-k2.jpg" alt="شاه"><div class="hmt"><b>بازی آنلاین</b><p>با حریف واقعی • تا ۷ دست • 🎟️ ۱۰۰ 🪙</p><span class="lgbadge">لیگ برنزی به بالا</span></div></button>
+    <button class="hmode m-casual" id="mCasual"><img src="src/img/court-j2.jpg" alt="سرباز"><div class="hmt"><b>تمرین آفلاین</b><p>با بازیکن هوشمند • بدون نیاز به لیگ</p><span class="lgbadge free">همه لیگ‌ها</span></div></button>
+    <button class="hmode m-ranked" id="mRanked"><img src="src/img/court-q2.jpg" alt="بی‌بی"><div class="hmt"><b>رقابتی</b><p>جام و لیگ 🏆 • 🎟️ ۵۰۰ 🪙</p><span class="lgbadge">لیگ نقره‌ای به بالا</span></div></button>
+    <div class="difflbl">درجه سختی حریف‌ها:</div><div class="seg small" id="diffSeg"><button data-v="easy">😊 آسان</button><button data-v="medium" class="on">🙂 متوسط</button><button data-v="hard">😈 سخت</button></div>
+    <div class="difflbl">میزان دست (شرط پیروزی):</div><div class="seg small" id="targetSeg"><button data-v="3">۳ دست</button><button data-v="5">۵ دست</button><button data-v="7" class="on">۷ دست</button></div>
+    <p class="muted fee-line">🎟️ ورودی میز آفلاین: <b id="feeLbl">رایگان</b> • شرط پیروزی: <b id="winCondLbl">۷ دست</b></p>
+  </div>
+
+  <!-- جستجوی حریف -->
+  <div id="finding" class="screen" hidden>
+    <div class="find-card">
+      <div class="marquee small"><span id="findTitle">در حال یافتن حریف...</span></div>
+      <div id="findCode" hidden></div>
+      <div id="findAvatars"></div>
+      <div class="dots"><span></span><span></span><span></span></div>
+      <p class="muted" id="findMsg">در حال اتصال به میز...</p>
+      <button id="cancelFind" class="ghost">انصراف</button>
+    </div>
+  </div>
+
+  <!-- میز بازی -->
+  <div id="table" class="screen" hidden>
+    <div id="tableTop">
+      <button id="leaveBtn">☰</button>
+      <button id="boardBtn" title="نتایج">📋</button>
+      <button id="muteBtn" title="صدا">🔊</button>
+      <button id="musicBtn" title="موزیک">🎵</button>
+      <button id="cancelBtn" title="انصراف">✕</button>
+    </div>
+    <div id="feltWrap">
+      <div id="felt">
+        <div id="seatTop" class="seat"><div class="avring"><svg class="timering" viewBox="0 0 100 100"><circle class="tr-bg" cx="50" cy="50" r="46"/><circle class="tr-fg" cx="50" cy="50" r="46"/></svg><img src="src/img/av2.jpg"><span class="crownTag" hidden><svg viewBox="0 0 64 42"><path d="M4 34 L9 10 L21 21 L32 5 L43 21 L55 10 L60 34 L56 38 L8 38 Z" fill="#ffc93c" stroke="#7a4a06" stroke-width="2" stroke-linejoin="round"/><path d="M10 13 L14.5 29 L49.5 29 L54 13 L43 23 L32 9 L21 23 Z" fill="#fff3c4" opacity=".38"/><rect x="8" y="28" width="48" height="5" rx="2.5" fill="#8a4f12" stroke="#ffe9a8" stroke-width="1"/><circle cx="18" cy="30.5" r="1.8" fill="#ffd54a"/><circle cx="32" cy="30.5" r="1.8" fill="#ffd54a"/><circle cx="46" cy="30.5" r="1.8" fill="#ffd54a"/><path d="M32 13 L38 20 L32 27 L26 20 Z" fill="#d21f3c" stroke="#ffe9a8" stroke-width="1.5"/><circle cx="32" cy="20" r="2.2" fill="#fff"/><circle cx="15" cy="25" r="2.4" fill="#2f7bff" stroke="#ffe9a8" stroke-width="1"/><circle cx="49" cy="25" r="2.4" fill="#37c26a" stroke="#ffe9a8" stroke-width="1"/><path d="M53 2 l1.1 2.9 2.9 1.1 -2.9 1.1 -1.1 2.9 -1.1 -2.9 -2.9 -1.1 2.9 -1.1 Z" fill="#fff" opacity=".95"/></svg></span><span class="turnRing"></span></div><div class="plate"><span class="pname">یار</span><span class="lvlmini"></span></div><div class="tmbar"><i></i></div><div class="bubble" hidden></div><div class="cardstack" id="stackTop"></div></div>
+        <div id="seatLeft" class="seat"><div class="avring"><svg class="timering" viewBox="0 0 100 100"><circle class="tr-bg" cx="50" cy="50" r="46"/><circle class="tr-fg" cx="50" cy="50" r="46"/></svg><img src="src/img/av3.jpg"><span class="crownTag" hidden><svg viewBox="0 0 64 42"><path d="M4 34 L9 10 L21 21 L32 5 L43 21 L55 10 L60 34 L56 38 L8 38 Z" fill="#ffc93c" stroke="#7a4a06" stroke-width="2" stroke-linejoin="round"/><path d="M10 13 L14.5 29 L49.5 29 L54 13 L43 23 L32 9 L21 23 Z" fill="#fff3c4" opacity=".38"/><rect x="8" y="28" width="48" height="5" rx="2.5" fill="#8a4f12" stroke="#ffe9a8" stroke-width="1"/><circle cx="18" cy="30.5" r="1.8" fill="#ffd54a"/><circle cx="32" cy="30.5" r="1.8" fill="#ffd54a"/><circle cx="46" cy="30.5" r="1.8" fill="#ffd54a"/><path d="M32 13 L38 20 L32 27 L26 20 Z" fill="#d21f3c" stroke="#ffe9a8" stroke-width="1.5"/><circle cx="32" cy="20" r="2.2" fill="#fff"/><circle cx="15" cy="25" r="2.4" fill="#2f7bff" stroke="#ffe9a8" stroke-width="1"/><circle cx="49" cy="25" r="2.4" fill="#37c26a" stroke="#ffe9a8" stroke-width="1"/><path d="M53 2 l1.1 2.9 2.9 1.1 -2.9 1.1 -1.1 2.9 -1.1 -2.9 -2.9 -1.1 2.9 -1.1 Z" fill="#fff" opacity=".95"/></svg></span><span class="turnRing"></span></div><div class="plate"><span class="pname">حریف</span><span class="lvlmini"></span></div><div class="tmbar"><i></i></div><div class="bubble" hidden></div><div class="cardstack edge" id="stackLeft"></div></div>
+        <div id="seatRight" class="seat"><div class="avring"><svg class="timering" viewBox="0 0 100 100"><circle class="tr-bg" cx="50" cy="50" r="46"/><circle class="tr-fg" cx="50" cy="50" r="46"/></svg><img src="src/img/av1.jpg"><span class="crownTag" hidden><svg viewBox="0 0 64 42"><path d="M4 34 L9 10 L21 21 L32 5 L43 21 L55 10 L60 34 L56 38 L8 38 Z" fill="#ffc93c" stroke="#7a4a06" stroke-width="2" stroke-linejoin="round"/><path d="M10 13 L14.5 29 L49.5 29 L54 13 L43 23 L32 9 L21 23 Z" fill="#fff3c4" opacity=".38"/><rect x="8" y="28" width="48" height="5" rx="2.5" fill="#8a4f12" stroke="#ffe9a8" stroke-width="1"/><circle cx="18" cy="30.5" r="1.8" fill="#ffd54a"/><circle cx="32" cy="30.5" r="1.8" fill="#ffd54a"/><circle cx="46" cy="30.5" r="1.8" fill="#ffd54a"/><path d="M32 13 L38 20 L32 27 L26 20 Z" fill="#d21f3c" stroke="#ffe9a8" stroke-width="1.5"/><circle cx="32" cy="20" r="2.2" fill="#fff"/><circle cx="15" cy="25" r="2.4" fill="#2f7bff" stroke="#ffe9a8" stroke-width="1"/><circle cx="49" cy="25" r="2.4" fill="#37c26a" stroke="#ffe9a8" stroke-width="1"/><path d="M53 2 l1.1 2.9 2.9 1.1 -2.9 1.1 -1.1 2.9 -1.1 -2.9 -2.9 -1.1 2.9 -1.1 Z" fill="#fff" opacity=".95"/></svg></span><span class="turnRing"></span></div><div class="plate"><span class="pname">حریف</span><span class="lvlmini"></span></div><div class="tmbar"><i></i></div><div class="bubble" hidden></div><div class="cardstack edge" id="stackRight"></div></div>
+        <div id="topFan" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div id="scoreBoard"><span class="sb-win usw" id="sbBoxUs"><i>🛡️ ما</i><span class="sb-trow"><b id="sbTrickUs">۰</b><small>پر</small></span><span class="sb-pips" id="sbPipsUs"></span><span class="sb-wline">🏆 برد <b id="sbWinUs">۰</b></span></span><span class="sb-div"></span><span class="sb-mid"><small class="sb-trumplbl">حکم</small><span id="sbTrump" class="tcard"><b>—</b></span><b id="sbTarget">🏆 تا ۷</b></span><span class="sb-div"></span><span class="sb-win tmw" id="sbBoxThem"><i>⚔️ حریف</i><span class="sb-trow"><b id="sbTrickThem">۰</b><small>پر</small></span><span class="sb-pips" id="sbPipsThem"></span><span class="sb-wline">🏆 برد <b id="sbWinThem">۰</b></span></span></div>
+        <div class="sidewin us"><span class="sw-ico">🛡️</span><i>تیم ما</i><b id="sbUs">۰</b><small>پر</small><span class="sw-bar"><i id="swFillUs"></i></span></div>
+        <div class="sidewin them"><span class="sw-ico">⚔️</span><i>تیم حریف</i><b id="sbThem">۰</b><small>پر</small><span class="sw-bar"><i id="swFillThem"></i></span></div>
+        <div id="centerZone">
+          <div id="playedTop" class="pslot"></div>
+          <div id="midRow"><div id="playedLeft" class="pslot"></div><div id="playedRight" class="pslot"></div></div>
+          <div id="playedBottom" class="pslot"></div>
+        </div>
+        <div id="seatBottom" class="seat">
+          <div class="bubble" hidden></div>
+          <div class="plate you"><div class="avring me"><svg class="timering" viewBox="0 0 100 100"><circle class="tr-bg" cx="50" cy="50" r="46"/><circle class="tr-fg" cx="50" cy="50" r="46"/></svg><img id="myAv" src="src/img/av1.jpg"><span class="crownTag" hidden><svg viewBox="0 0 64 42"><path d="M4 34 L9 10 L21 21 L32 5 L43 21 L55 10 L60 34 L56 38 L8 38 Z" fill="#ffc93c" stroke="#7a4a06" stroke-width="2" stroke-linejoin="round"/><path d="M10 13 L14.5 29 L49.5 29 L54 13 L43 23 L32 9 L21 23 Z" fill="#fff3c4" opacity=".38"/><rect x="8" y="28" width="48" height="5" rx="2.5" fill="#8a4f12" stroke="#ffe9a8" stroke-width="1"/><circle cx="18" cy="30.5" r="1.8" fill="#ffd54a"/><circle cx="32" cy="30.5" r="1.8" fill="#ffd54a"/><circle cx="46" cy="30.5" r="1.8" fill="#ffd54a"/><path d="M32 13 L38 20 L32 27 L26 20 Z" fill="#d21f3c" stroke="#ffe9a8" stroke-width="1.5"/><circle cx="32" cy="20" r="2.2" fill="#fff"/><circle cx="15" cy="25" r="2.4" fill="#2f7bff" stroke="#ffe9a8" stroke-width="1"/><circle cx="49" cy="25" r="2.4" fill="#37c26a" stroke="#ffe9a8" stroke-width="1"/><path d="M53 2 l1.1 2.9 2.9 1.1 -2.9 1.1 -1.1 2.9 -1.1 -2.9 -2.9 -1.1 2.9 -1.1 Z" fill="#fff" opacity=".95"/></svg></span></div><span class="pname" id="youName">شما</span><span class="tsub"><span class="tleague" id="youLeague">🏆 چوبی</span><span class="lvlb" id="youLvl">★ ۱</span></span></div><div class="tmbar me"><i></i></div>
+          <div id="handWrap">
+            <div id="hand"></div>
+          </div>
+          <div id="handBar"><span id="turnHint" hidden>نوبت شماست</span></div>
+        </div>
+        <div id="deckStack" title="کارت‌های باقی‌مانده"><div class="minicard"></div><div class="minicard"></div><div class="minicard"></div><span id="deckCount"></span></div>
+        <div id="trickChipsUs" class="trickchips"></div>
+        <div id="sideRail"><button id="emojiBtn" title="ایموجی">😀</button><button id="chatBtn" title="چت">💬</button></div>
+      </div>
+    </div>
+    <div id="turnBanner" hidden><span>🎯 نوبت شماست!</span></div>
+    <div id="toast" hidden></div>
+  </div>
+
+  <!-- دیالوگ حکم -->
+  <div id="trumpDlg" class="overlay" hidden><div class="dlg trumpframe">
+    <div class="marquee small trump-marquee"><span>👑 حکم را انتخاب کن</span></div>
+    <div class="trump-note">حکم، خالِ برنده این دست است 👑</div>
+    <div id="trumpTimer"><div id="trumpTimerFill"></div><span id="trumpTimerTxt">۱۵</span></div>
+    <p class="muted">۵ کارت اولت:</p><div id="trumpPreview"></div>
+    <div class="suit-grid">
+      <button data-s="S"><img src="src/img/suit-s.jpg" alt="پیک"><small>پیک</small></button>
+      <button class="rd" data-s="H"><img src="src/img/suit-h.jpg" alt="دل"><small>دل</small></button>
+      <button class="rd" data-s="D"><img src="src/img/suit-d.jpg" alt="خشت"><small>خشت</small></button>
+      <button data-s="C"><img src="src/img/suit-c.jpg" alt="گشنیز"><small>گشنیز</small></button>
+    </div>
+  </div></div>
+  <div id="waitDlg" class="overlay" hidden><div class="dlg"><div class="dots"><span></span><span></span><span></span></div><p id="waitTxt">منتظر انتخاب حکم...</p></div></div>
+  <div id="aceDlg" class="overlay trans" hidden><div class="ace-wrap"><div class="marquee small"><span>🃏 آس‌کشی حاکم</span></div><div class="ace-sub">هرکی آس بیاره حاکمه</div><div class="ace-row"><div class="aceslot" id="aceSlot0"><b>شما</b><div class="acecard"></div></div><div class="aceslot" id="aceSlot1"><b></b><div class="acecard"></div></div><div class="aceslot" id="aceSlot2"><b></b><div class="acecard"></div></div><div class="aceslot" id="aceSlot3"><b></b><div class="acecard"></div></div></div><p class="muted" id="aceMsg"></p></div></div>
+  <div id="announce" class="overlay trans" hidden><div class="announce-card"><span id="announceTxt">حکم: دل ♥</span></div></div>
+
+  <!-- پنل ایموجی/چت -->
+  <div id="emojiPanel" class="overlay" hidden><div class="dlg"><h3>ایموجی 😀</h3><div id="emojiGrid"></div><button class="ghost closeOv">بستن</button></div></div>
+  <div id="chatPanel" class="overlay" hidden><div class="dlg"><h3>گفتگوی سریع 💬</h3><div id="chatList"></div><button class="ghost closeOv">بستن</button></div></div>
+
+  <!-- نتایج -->
+  <div id="scoreDlg" class="overlay" hidden><div class="dlg"><h3>📋 نتایج میز</h3><div id="scoreTable"></div><button class="ghost closeOv">بستن</button></div></div>
+  <div id="pauseDlg" class="overlay" hidden><div class="dlg"><h3>☰ مکث</h3><button id="resumeBtn" class="primary">ادامه بازی</button><button id="quitBtn" class="ghost">ترک میز (باخت محسوب می‌شود)</button></div></div>
+  <div id="confirmQuitDlg" class="overlay" hidden><div class="dlg netdlg"><div class="neticon">⚠️</div><h3>آیا می‌خواهید بازی را ترک کنید؟</h3><p class="muted">ترک میز باخت محسوب می‌شود</p><div style="display:flex;gap:8px;margin-top:10px"><button id="quitYesBtn" class="primary" style="flex:1">بله، ترک شود</button><button id="quitNoBtn" class="ghost" style="flex:1">نه، ادامه بازی</button></div></div></div>
+
+  <!-- پایان دست/بازی -->
+  <div id="endDlg" class="overlay" hidden><div class="dlg end">
+    <div id="endCrown">🏆</div><h2 id="endTitle">بردی!</h2><p id="endDesc" class="muted"></p>
+    <div id="endReward" class="reward-row" hidden><span><img src="src/img/coin.jpg" alt="سکه"><b id="endCoins">۰</b></span><span><img src="src/img/trophy.jpg" alt="جام"><b id="endTroph">۰</b></span></div>
+    <button id="endNext" class="primary">دست بعدی ←</button>
+    <button id="endMenu" class="ghost">منوی اصلی</button>
+  </div></div>
+
+  <!-- آموزش -->
+  <div id="coach" class="overlay trans" hidden><div class="coach-card"><p id="coachTxt"></p><div class="row"><button id="coachNext" class="primary">بعدی</button><button id="coachSkip" class="ghost">بیخیال آموزش</button></div></div></div>
+
+  <!-- شیت‌ها -->
+  <div id="shopSheet" class="overlay" hidden><div class="dlg sheet"><h3>🛍️ فروشگاه</h3>
+    <div class="seg" id="shopSeg"><button data-t="coin" class="on">سکه</button><button data-t="avatar">آواتار</button><button data-t="card">کارت</button><button data-t="table">میز</button></div>
+    <div id="shopItems"></div><button class="ghost closeOv">بستن</button></div></div>
+  <div id="boardSheet" class="overlay" hidden><div class="dlg sheet"><h3>🏆 رده‌بندی هفتگی</h3><div id="boardList"></div><button class="ghost closeOv">بستن</button></div></div>
+  <div id="leagueSheet" class="overlay" hidden><div class="dlg sheet"><div class="marquee small"><span>🏆 لیگ‌های دستینو</span></div>
+    <div id="leagueCur"></div>
+    <div id="leagueLadder"></div>
+    <div class="gstep"><b>⚡ مزایای پیشرفت</b><p id="leaguePerks"></p></div>
+    <button class="ghost closeOv">بستن</button></div></div>
+  <div id="profSheet" class="overlay" hidden><div class="dlg sheet"><h3>👤 پروفایل</h3>
+    <div class="prow"><img id="profAvatar" src="src/img/av1.jpg"><div><input id="profName" maxlength="12" placeholder="نام نمایشی"><input id="profEmail" type="email" placeholder="ایمیل برای ذخیره و بازیابی" dir="ltr"><div class="muted" id="profStats"></div></div></div>
+    <p class="muted">آواتار:</p><div id="avatarPick"></div>
+    <button id="profSave" class="primary">ذخیره</button><button class="ghost closeOv">بستن</button></div></div>
+  <div id="regSheet" class="overlay" hidden><div class="dlg sheet"><h3>📝 ثبت‌نام در دستینو</h3>
+    <p class="muted">نام و ایمیل‌ت را وارد کن تا پیشرفت و جایزه‌هایت ذخیره شود.</p>
+    <input id="regName" maxlength="12" placeholder="نام نمایشی">
+    <input id="regEmail" type="email" placeholder="ایمیل (اختیاری)" dir="ltr">
+    <button id="regSave" class="primary">ثبت و شروع بازی ✓</button><button id="regGuest" class="ghost">ادامه به‌عنوان مهمان</button></div></div>
+  <div id="setSheet" class="overlay" hidden><div class="dlg sheet"><h3>⚙️ تنظیمات</h3>
+    <div class="srow"><span>🔔 صدای دکمه‌ها</span><button id="soundUiTgl" class="mini">روشن</button></div>
+    <div class="srow"><span>🎮 صدای بازی</span><button id="soundGameTgl" class="mini">روشن</button></div>
+    <div class="srow"><span>🎵 موزیک پس‌زمینه</span><button id="musicTgl" class="mini">خاموش</button></div>
+    <div class="srow"><span>🃏 اندازه کارت</span><div class="seg small" id="cardSizeSeg"><button data-v="small">کوچک</button><button data-v="mid" class="on">متوسط</button><button data-v="big">بزرگ</button></div></div>
+    <div class="srow"><span>🪭 چیدمان دست</span><div class="seg small" id="fanSeg"><button data-v="fan" class="on">بادبزنی</button><button data-v="row">ردیفی</button></div></div>
+    <div class="srow"><span>✨ حرکت کارت به میز</span><div class="seg small" id="flySeg"><button data-v="soft" class="on">نرم</button><button data-v="fast">سریع</button><button data-v="spin">چرخشی</button></div></div>
+    <div class="srow"><span>🔤 فونت بازی</span><div class="seg small" id="fontSeg"><button data-v="vazir" class="on">وزیرمتن</button><button data-v="shabnam">شبنم</button><button data-v="lalezar">لاله‌زار</button></div></div>
+    <div class="srow"><span>🔊 صدای کلی (قدیمی)</span><button id="soundTgl" class="mini">روشن</button></div>
+    <div class="srow"><span>⚡ سرعت بازیکن هوشمند</span><div class="seg small" id="speedSeg"><button data-v="slow">آروم</button><button data-v="normal" class="on">معمولی</button><button data-v="fast">سریع</button></div></div>
+    <button id="guideBtn" class="ghost">🧭 راهنمای تصویری بازی</button>
+    <button id="helpBtn" class="ghost">📖 آموزش حکم</button>
+    <button id="installBtn" class="ghost">📲 نصب بازی روی گوشی</button>
+    <button id="wipeBtn" class="ghost danger">🗑️ شروع دوباره (پاک شدن سکه و رکورد)</button>
+    <button class="ghost closeOv">بستن</button></div></div>
+  <div id="helpSheet" class="overlay" hidden><div class="dlg sheet wide"><h3>📖 آموزش حکم</h3><div class="help">
+    <p><b>هدف:</b> تو و یارت (روبه‌رو) مقابل دو حریف. هر دست ۱۳ پر دارد؛ تیمی که زودتر به شرط پیروزی (۳/۵/۷) برسد دست را می‌برد.</p>
+    <p><b>حاکم:</b> اول ۵ کارت پخش می‌شود و حاکم حکم را اعلام می‌کند؛ بعد بقیه کارت‌ها تا ۱۳ برگ داده می‌شود.</p>
+    <p><b>بردن هر پر:</b> باید از همان خال بازی کنی (اگر داری). بالاترین همان خال می‌برد مگر با <b>حکم (برش)</b> ببرند. ترتیب: آس، شاه، بی‌بی، سرباز، ۱۰ تا ۲.</p>
+    <p><b>امتیاز:</b> برد تیم حاکم ۱ • باخت تیم حاکم ۲ به حریف • کوت (۷ بر ۰) تیم حاکم ۲ • حاکم‌کوت ۳.</p>
+    <p><b>نکته:</b> اگر یارت دارد می‌برد کارت بالا هدر نده. وقتی خال نداری با کوچک‌ترین حکم ببر، وگرنه هرز (کارت کم) رد کن.</p>
+  </div><button class="ghost closeOv">فهمیدم ✓</button></div></div>
+  <div id="dailySheet" class="overlay" hidden><div class="dlg daily-dlg"><button class="dx closeOv" id="dailyX" aria-label="بستن">✕</button><div class="marquee small"><span>🎁 جایزه روزانه</span></div>
+    <p class="muted">کارت‌ها را برگردان تا ۳ تای مثل هم پیدا کنی!</p><div id="dailyGrid"></div><p id="dailyMsg" class="muted"></p><button class="ghost closeOv" id="dailyClose">بستن ✕</button></div></div>
+  <div id="friendSheet" class="overlay" hidden><div class="dlg sheet"><div class="marquee small"><span>با دوستات بازی کن 👥</span></div>
+    <div class="seg" id="friendSeg"><button data-t="make" class="on">ایجاد بازی</button><button data-t="join">پیوستن</button></div>
+    <div id="friendBody"></div><button class="ghost closeOv">بستن</button></div></div>
+</div>
+
+<div id="winFx" hidden></div>
+  <div id="dailyPrize" dir="rtl" hidden></div>
+  <div id="netErr" class="overlay" hidden><div class="dlg netdlg"><div class="neticon">📡</div><h3>اتصال برقرار نشد</h3><p class="muted">لطفا اینترنت خود را بررسی کنید</p><button id="netRetry" class="primary">🔄 تلاش مجدد</button><button id="netHome" class="ghost">بازگشت به خانه</button></div></div>
+  <div id="guideDlg" class="overlay" hidden><div class="dlg sheet wide"><div class="marquee small"><span>🧭 راهنمای دستینو</span></div><div class="guide-steps">
+    <div class="gstep"><b>۱ • هدف</b><p>تو و یارت (روبه‌رو) یک تیمید. هر دست ۱۳ پر دارد؛ تیمی که زودتر به شرط پیروزی (۳/۵/۷) برسد، دست را می‌برد.</p></div>
+    <div class="gstep"><b>۲ • حاکم و حکم</b><p>اول ۵ کارت می‌گیری. اگر حاکمی، حکم (خال برتر) را انتخاب کن.</p></div>
+    <div class="gstep"><b>۳ • بردن هر پر</b><p>حتماً از همان خالی بازی کن که آمده (اگر داری). بالاترین همان خال می‌برد، مگر با <b>حکم (برش)</b> ببرند. ترتیب: آس، شاه، بی‌بی، سرباز، ۱۰ تا ۲.</p></div>
+    <div class="gstep"><b>۴ • نکات حرفه‌ای</b><p>اگر یارت دارد می‌برد کارت بالا هدر نده. وقتی خال نداری با کوچک‌ترین حکم ببر، وگرنه هرز (کارت کم) رد کن.</p></div>
+    <div class="gstep"><b>۵ • کوت</b><p>۷ بر صفر = کوت! کوتِ تیم حاکم ۲ امتیاز، حاکم‌کوت ۳ امتیاز.</p></div>
+    <div class="gstep"><b>۶ • آنلاین</b><p>اگر کسی از میز برود، ربات هوشمند جایش ادامه می‌دهد و نامش اعلام می‌شود. اینترنت که قطع شود، پیام تلاش مجدد می‌بینی.</p></div>
+  </div><button class="ghost closeOv">فهمیدم ✓</button></div></div>
+  <div id="installSheet" class="overlay" hidden><div class="dlg sheet wide"><div class="marquee small"><span>📲 نصب دستینو</span></div>
+    <div class="gstep"><b>روش درست (پیشنهادی)</b><p>دستینو فایل APK جدا ندارد. همین صفحه را در <b>کروم گوشی</b> باز کن، منوی ⋮ ← <b>«Add to Home screen / نصب برنامه»</b> را بزن. این روش همیشه سالم نصب می‌شود و آپدیت هم می‌گیرد.</p></div>
+    <div class="gstep"><b>چرا «بسته نصبی خراب» می‌گیری؟</b><p>۱) دانلود ناقص (اینترنت قطع شده و فایل نصفه آمده)<br>۲) فایل APK امضا نشده یا دستکاری‌شده از سایت‌های متفرقه<br>۳) اندروید قدیمی یا حافظه پر<br>۴) تلاش برای باز کردن فایل فشرده/ اشتباهی به‌جای APK</p></div>
+    <div class="gstep"><b>راه‌حل</b><p>• فایل‌های APK متفرقه را پاک کن و فقط از همین روش نصب داخل کروم استفاده کن<br>• اگر APK داری: حجمش را چک کن (کمتر از چند مگابایت = خراب و ناقص)، دوباره با اینترنت پایدار دانلود کن، بعد نصب کن<br>• تیک «نصب از منابع ناشناس» فقط برای همان برنامه دانلودکننده (کروم/فایل منیجر) روشن باشد<br>• اگر باز هم خطا داد، APK را همین‌جا برایم آپلود کن تا بررسی کنم</p></div>
+    <div class="gstep"><b>آیفون</b><p>در Safari دکمه Share ← <b>Add to Home Screen</b>.</p></div>
+    <button class="ghost closeOv">بستن</button></div></div>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { color-scheme: dark; }
+  body { margin: 0; background: #041e1c; color: #fff; font-family: Vazirmatn, Segoe UI, Tahoma, sans-serif; user-select: none; -webkit-user-select: none; overscroll-behavior: none; text-align: right; }
+  #app { min-height: 100dvh; max-width: 560px; margin: 0 auto; position: relative; }
+  .screen { min-height: 100dvh; display: flex; flex-direction: column; background: #041e1c url(src/img/bg-dastino.jpg) center/cover no-repeat; position: relative; }
+  .screen::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3,26,24,.45), rgba(3,26,24,.72)); pointer-events: none; }
+  .screen > * { position: relative; z-index: 1; }
+  .muted { color: #c9b3e8; font-size: 13px; }
+  button { font-family: inherit; cursor: pointer; }
+  /* marquee */
+  .marquee { background: linear-gradient(120deg,#0e8f83,#14c8b8,#7c5cff,#ff6ec7,#0e8f83); background-size: 240% 240%; animation: marqueeFlow 8s ease-in-out infinite; border: none; border-radius: 18px; padding: 10px 8px; margin: 10px 14px; text-align: center; position: relative; box-shadow: 0 6px 18px rgba(0,0,0,.5), 0 0 26px rgba(20,200,180,.45), inset 0 0 24px rgba(255,255,255,.22); overflow: hidden; }
+  @keyframes marqueeFlow { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+  .marquee span { font-size: 22px; font-weight: 900; color: #fff; text-shadow: 0 2px 0 #04403a, 0 4px 0 #032723, 0 6px 14px rgba(0,0,0,.6); }
+  .marquee.small { margin: 8px 12px; padding: 7px 6px; } .marquee.small span { font-size: 17px; }
+  /* splash */
+  #splash { align-items: center; justify-content: center; text-align: center; }
+  .splash-inner { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 20px; }
+  #splashLogo { width: 230px; max-width: 72vw; border-radius: 24px; border: 3px solid #ffd54a; box-shadow: 0 0 40px #ff9a3c; }
+  /* اینترو */
+  #splash { align-items: center; justify-content: center; text-align: center; overflow: hidden; }
+  .intro-glow { position: absolute; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(255,213,106,.28), transparent 65%); filter: blur(6px); animation: glowPulse 3s ease-in-out infinite; pointer-events: none; }
+  @keyframes glowPulse { 50% { transform: scale(1.15); opacity: .75; } }
+  .splash-inner { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 20px; }
+  .logo-wrap { position: relative; overflow: hidden; border-radius: 24px; border: 3px solid #ffd56a; box-shadow: 0 0 44px rgba(255,200,90,.55), 0 12px 30px rgba(0,0,0,.6); animation: logoIn 1s cubic-bezier(.2,1.4,.4,1); }
+  @keyframes logoIn { from { transform: scale(.6) translateY(30px); opacity: 0; } }
+  #splashLogo { width: 230px; max-width: 72vw; display: block; border-radius: 21px; }
+  .shine { position: absolute; top: -20%; bottom: -20%; width: 70px; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transform: rotate(18deg); animation: shineMove 2.8s ease-in-out infinite; }
+  @keyframes shineMove { 0% { right: 110%; } 55%, 100% { right: -30%; } }
+  .neon-title { font-size: 64px; font-weight: 900; color: #fff8e8; text-shadow: 0 0 2px #fff, 0 0 8px #ffd9a0, 0 0 18px #ff9a3c, 0 0 42px #ff7a1a, 0 0 82px #ff6a00, 0 3px 0 #5e3c07; }
+  .tagline { display: none; }
+  /* قاب گرافیکی شعار لودینگ */
+  .tagline-frame { display: inline-flex; align-items: center; gap: 10px; margin-top: 8px; max-width: 92vw; background: linear-gradient(180deg, rgba(24,10,46,.88), rgba(6,22,30,.88)); border: 2px solid #ffd54a; outline: 1px solid rgba(255,213,74,.55); outline-offset: 3px; border-radius: 16px; padding: 8px 18px; font-size: 16px; font-weight: 800; color: #ffe9a8; box-shadow: 0 0 24px rgba(255,180,80,.5), inset 0 1px 0 rgba(255,255,255,.22); text-shadow: 0 2px 4px #000; }
+  .tagline-frame .ts { font-size: 20px; color: #37e0c8; text-shadow: 0 0 10px rgba(55,224,200,.8); }
+  .tagline-frame .ts.rd { color: #ff8b99; text-shadow: 0 0 10px rgba(255,139,153,.8); }
+  .intro-fan { display: flex; gap: 0; margin: 10px 0 2px; height: 86px; align-items: flex-end; }
+  .intro-fan span { width: 52px; height: 72px; background: linear-gradient(180deg,#fff,#e9e4d4); color: #111; border-radius: 8px; border: 1px solid #9a8a5a; font-size: 30px; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 14px rgba(0,0,0,.6); margin-right: -22px; opacity: 0; animation: dealIn .5s forwards; }
+  .intro-fan span:last-child { margin-right: 0; }
+  .intro-fan span:nth-child(1) { animation-delay: .5s; transform: rotate(-14deg); } .intro-fan span:nth-child(2) { animation-delay: .7s; } .intro-fan span:nth-child(3) { animation-delay: .9s; } .intro-fan span:nth-child(4) { animation-delay: 1.1s; transform: rotate(14deg); }
+  @keyframes dealIn { from { transform: translateY(-60px) rotate(0); opacity: 0; } to { opacity: 1; } }
+  .intro-fan span.rd { color: #c81e3a; }
+  .tapenter { font-size: 15px; color: #ffe3a3; animation: blink 1.4s infinite; margin-top: 4px; }
+  .loadbar { width: 220px; height: 14px; border-radius: 10px; background: rgba(255,255,255,.15); border: 1px solid #ffd56a; overflow: hidden; margin-top: 10px; }
+  #loadFill { height: 100%; width: 0; background: linear-gradient(90deg,#ffd56a,#0e9b8f); transition: width .3s; }
+  .ver { color: #bff3ec; font-size: 12px; margin-top: 8px; }
+  /* menu */
+  #menuHead { display: flex; align-items: center; gap: 6px; padding: 8px 10px; }
+  #menuHead > * { min-width: 0; }
+  .prof-chip { display: flex; align-items: center; gap: 8px; background: rgba(0,0,0,.35); border: none; border-radius: 16px; padding: 4px 10px 4px 6px; flex: 1 1 auto; backdrop-filter: blur(10px); }
+  .prof-chip > div { min-width: 0; flex: 1; }
+  .prof-chip img { width: 44px; height: 44px; border-radius: 50%; border: none; object-fit: cover; flex-shrink: 0; }
+  #myNameTop { font-weight: 800; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lvlbar { height: 10px; background: rgba(255,255,255,.2); border-radius: 6px; position: relative; min-width: 0; margin-top: 3px; }
+  #myLvlFill { height: 100%; width: 10%; background: linear-gradient(90deg,#37c26a,#9dff6e); border-radius: 6px; }
+  .coin-chip, .trophy-chip { display: flex; align-items: center; gap: 5px; background: rgba(0,0,0,.35); border: none; border-radius: 14px; padding: 6px 10px; font-weight: 800; backdrop-filter: blur(10px); flex: 0 0 auto; white-space: nowrap; font-size: 13px; }
+  /* بج لیگ درشت و جذاب — رنگ هر رتبه + برق متحرک */
+  .trophy-chip { position: relative; overflow: hidden; border: 2px solid var(--lgc,#ffd54a); border-radius: 16px; padding: 5px 12px 5px 8px; background: linear-gradient(180deg, rgba(40,20,70,.85), rgba(10,10,25,.85)); box-shadow: 0 0 18px -2px var(--lgc,#ffd54a), inset 0 1px 0 rgba(255,255,255,.3); animation: lgPulse 2.4s ease-in-out infinite; }
+  @keyframes lgPulse { 50% { box-shadow: 0 0 28px 0 var(--lgc,#ffd54a), inset 0 1px 0 rgba(255,255,255,.3); } }
+  .trophy-chip::after { content: ""; position: absolute; top: 0; bottom: 0; width: 34px; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); right: -45px; animation: lgShine 3.2s ease-in-out infinite; }
+  @keyframes lgShine { 0%,60% { right: 110%; } 100% { right: -30%; } }
+  .trophy-chip .ltro svg { width: 32px; height: 32px; display: block; filter: drop-shadow(0 0 7px var(--lgc,#ffd54a)); animation: lgWiggle 3s ease-in-out infinite; }
+  @keyframes lgWiggle { 0%,100% { transform: rotate(-7deg) scale(1); } 50% { transform: rotate(7deg) scale(1.12); } }
+  .trophy-chip b { font-size: 17px; color: #fff; text-shadow: 0 0 10px var(--lgc,#ffd54a); }
+  .trophy-chip small { color: #2a1500 !important; font-size: 11px; font-weight: 900; background: var(--lgc,#ffd54a); border-radius: 9px; padding: 2px 10px; box-shadow: 0 0 10px var(--lgc,#ffd54a); }
+  .trophy-chip.lg0 { --lgc: #c98f5e; } .trophy-chip.lg1 { --lgc: #f08a4b; } .trophy-chip.lg2 { --lgc: #d7e3f4; } .trophy-chip.lg3 { --lgc: #ffd54a; } .trophy-chip.lg4 { --lgc: #7ef9e3; } .trophy-chip.lg5 { --lgc: #c084fc; } .trophy-chip.lg6 { --lgc: #ff5a7a; }
+  .coin-chip img { width: 26px; height: 26px; border-radius: 50%; }
+  #plusCoin { background: #37c26a; border-radius: 50%; width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+  .trophy-chip small { color: #ffd54a; font-size: 10px; }
+  #setBtn { width: 42px; height: 42px; border-radius: 12px; border: 2px solid rgba(255,255,255,.3); background: rgba(0,0,0,.5); font-size: 20px; flex: 0 0 auto; }
+  @media (max-width: 400px) {
+    #menuHead { gap: 5px; padding: 8px; }
+    .prof-chip { padding: 3px 8px 3px 5px; gap: 6px; border-radius: 13px; }
+    .prof-chip img { width: 34px; height: 34px; }
+    #myNameTop { font-size: 12px; }
+    .lvlbar { height: 8px; }
+    .coin-chip, .trophy-chip { padding: 5px 7px; font-size: 11px; gap: 4px; border-radius: 11px; }
+    .trophy-chip .ltro svg { width: 24px; height: 24px; } .trophy-chip b { font-size: 14px; } .trophy-chip small { font-size: 9px; padding: 1px 7px; }
+    .coin-chip img { width: 21px; height: 21px; }
+    #plusCoin { width: 17px; height: 17px; font-size: 11px; }
+    .trophy-chip small { font-size: 9px; }
+    #setBtn { width: 36px; height: 36px; font-size: 17px; border-radius: 10px; }
+  }
+  #modeList { display: flex; flex-direction: column; gap: 10px; padding: 6px 14px; }
+  .mode-card { display: flex; align-items: center; gap: 12px; background: linear-gradient(180deg, rgba(60,20,110,.55), rgba(35,10,70,.55)); border: none; border-radius: 18px; padding: 10px 12px; box-shadow: 0 6px 18px rgba(0,0,0,.5); backdrop-filter: blur(10px); }
+  .mode-card img { width: 74px; height: 74px; border-radius: 14px; object-fit: cover; border: none; }
+  .mode-card h3 { margin: 0; font-size: 19px; } .mode-card p { margin: 2px 0 6px; font-size: 12px; color: #c9b3e8; }
+  .mode-card .go { margin-right: auto; background: linear-gradient(180deg,#37c26a,#1d8a44); border-radius: 12px; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .online-card { background: linear-gradient(180deg, rgba(9,90,84,.96), rgba(4,40,37,.96)); border-color: #37e0c8; }
+  .pulse-dot { width: 14px; height: 14px; border-radius: 50%; background: #37e0c8; box-shadow: 0 0 0 0 rgba(55,224,200,.7); animation: pulseDot 1.6s infinite; flex-shrink: 0; }
+  @keyframes pulseDot { 70% { box-shadow: 0 0 0 12px rgba(55,224,200,0); } 100% { box-shadow: 0 0 0 0 rgba(55,224,200,0); } }
+  #onlineCount { color: #37e0c8; }
+  .mode-row { display: flex; gap: 10px; justify-content: center; } .mode-card.half { flex: 1 1 0; max-width: 300px; justify-content: center; text-align: center; }
+  .seg { display: flex; gap: 6px; } .seg button { flex: 1; padding: 8px; border-radius: 10px; border: 1px solid rgba(255,255,255,.25); background: rgba(0,0,0,.4); color: #fff; font-size: 14px; }
+  .seg button.on { background: #ffd54a; color: #3a2200; font-weight: 800; border-color: #ffd54a; }
+  .seg.small button { padding: 5px; font-size: 13px; }
+  .difflbl { font-size: 12px; font-weight: 800; color: #ffe9a8; margin: 7px 0 3px; }
+  #homeFoot { margin-top: auto; display: flex; background: rgba(10,4,25,.92); border-top: 2px solid #ffd54a; padding: 6px 4px calc(8px + env(safe-area-inset-bottom)); }
+  #menuHelpBtn { width: calc(100% - 28px); margin: 0 14px 8px; }
+  .navbtn { flex: 1; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: 7px 0 5px; margin: 0 3px; color: #c9b3e8; font-size: 22px; display: flex; flex-direction: column; align-items: center; gap: 1px; backdrop-filter: blur(8px); }
+  .navbtn small { font-size: 11px; } .navbtn.on { color: #ffd54a; }
+  /* finding */
+  #finding { align-items: center; justify-content: center; }
+  /* یافتن حریف — تخته چوب واقعی */
+  .find-card { position: relative; width: min(400px, 92vw); text-align: center; padding: 24px 20px 18px; border-radius: 28px; color: #ffe9c4; border: 7px solid #3a230a; outline: 2px solid rgba(255,213,74,.75); outline-offset: -11px; box-shadow: 0 14px 40px rgba(0,0,0,.65), inset 0 0 40px rgba(0,0,0,.35); background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 2px, transparent 2px 44px),
+    repeating-linear-gradient(91deg, transparent 0 11px, rgba(0,0,0,.07) 11px 12px),
+    linear-gradient(90deg, rgba(255,235,180,.09), transparent 35%, rgba(0,0,0,.14)),
+    repeating-linear-gradient(93deg, #7c4f1d 0 16px, #8f5f24 16px 30px, #6e4418 30px 44px); }
+  .find-card::before, .find-card::after { content: ""; position: absolute; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #999 55%, #333); box-shadow: 0 1px 2px rgba(0,0,0,.7); top: 16px; }
+.find-card::before { right: 18px; } .find-card::after { left: 18px; }
+  #finding .muted { color: #f0d3a0; }
+  #finding .dots span { box-shadow: 0 0 8px rgba(255,213,74,.9); }
+  #findCode { font-size: 34px; font-weight: 900; letter-spacing: 12px; color: #37e0c8; background: rgba(0,0,0,.5); border: 1px dashed #37e0c8; border-radius: 14px; padding: 6px 6px 6px 18px; margin: 4px 0; direction: ltr; }
+  #findAvatars { display: flex; justify-content: center; gap: 8px; margin: 12px 0; min-height: 56px; }
+  #findAvatars img { width: 52px; height: 52px; border-radius: 50%; border: 2px solid #37c26a; object-fit: cover; animation: pop .3s; }
+  .dots span { display: inline-block; width: 10px; height: 10px; margin: 0 3px; border-radius: 50%; background: #ffd54a; animation: blink 1s infinite; }
+  .dots span:nth-child(2) { animation-delay: .2s; } .dots span:nth-child(3) { animation-delay: .4s; }
+  @keyframes blink { 50% { opacity: .25; } } @keyframes pop { from { transform: scale(.5); opacity: 0; } }
+  .ghost { width: 100%; margin-top: 8px; padding: 11px; border-radius: 12px; border: 1px solid rgba(255,255,255,.3); background: transparent; color: #fff; font-size: 15px; }
+  .ghost.danger { border-color: #ff6b7a; color: #ff8b99; }
+  .primary { width: 100%; margin-top: 8px; padding: 13px; border: none; border-radius: 12px; background: linear-gradient(180deg,#37c26a,#1d8a44); color: #fff; font-size: 16px; font-weight: 800; }
+  .mini { padding: 6px 14px; border-radius: 10px; border: 1px solid #ffd54a; background: rgba(0,0,0,.4); color: #ffd54a; }
+  /* table — کل صفحه گوشی، بدون اسکرول */
+  #table { padding-bottom: 0; height: 100dvh; overflow: hidden; }
+  #tableTop { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; }
+  #tableTop button { width: 40px; height: 40px; border-radius: 12px; border: 1px solid #c96a2e; background: rgba(10,15,30,.72); color: #ffe9a8; font-size: 18px; box-shadow: 0 0 10px rgba(201,106,46,.35), inset 0 1px 0 rgba(255,255,255,.15); }
+  #cancelBtn { background: linear-gradient(180deg,#ff7a86,#c81e3a); border-color: #ffc9ce; font-weight: 900; box-shadow: 0 3px 10px rgba(200,30,58,.5), inset 0 1px 0 rgba(255,255,255,.4); }
+  #quitNoBtn { background: linear-gradient(180deg,#4ade80,#15803d); border: 2px solid #bbf7d0; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.5); box-shadow: 0 4px 0 #0c5a28, 0 8px 18px rgba(34,197,94,.45), inset 0 1px 0 rgba(255,255,255,.4); }
+  #quitYesBtn { background: linear-gradient(180deg,#ff6b7a,#b3122e); border: 2px solid #ffc9ce; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.5); box-shadow: 0 4px 0 #6e0a1e, 0 8px 18px rgba(200,30,58,.5), inset 0 1px 0 rgba(255,255,255,.4); }
+  #feltWrap { flex: 1; display: flex; padding: 0 8px; min-height: 0; }
+  #felt { position: relative; width: 100%; min-height: 0; height: 100%; border-radius: 26px; border: 6px solid #241407; outline: 3px solid #c96a2e; outline-offset: -12px; background: #101c33 url(src/img/felt-hakemsho.jpg) center/cover; box-shadow: inset 0 0 0 2px rgba(255,213,90,.85), inset 0 0 70px rgba(0,0,0,.62), 0 0 34px rgba(255,180,70,.30), 0 10px 30px rgba(0,0,0,.5); overflow: hidden; animation: feltGlow 5s ease-in-out infinite; }
+  @keyframes feltGlow { 50% { box-shadow: inset 0 0 0 2px rgba(255,213,90,.85), inset 0 0 70px rgba(0,0,0,.62), 0 0 54px rgba(255,180,70,.55), 0 10px 30px rgba(0,0,0,.5); } }
+  .seat { position: absolute; text-align: center; z-index: 3; }
+  #seatTop, #seatLeft, #seatRight { pointer-events: none; } /* فقط نمایشی‌اند؛ ضربه به کارت‌های خودم رد می‌شود */
+  #seatTop { top: 88px; right: 6px; } /* یار — بالا راست */
+  #seatLeft { left: 4px; top: 42%; transform: translateY(-50%); } /* حریف — چپ وسط */
+  #seatRight { right: 4px; bottom: 168px; } /* حریف — راست پایین */
+  #seatBottom { bottom: 4px; right: 0; left: 0; display: flex; flex-direction: column; align-items: center; }
+  .avring { position: relative; display: inline-block; }
+  .avring img { width: 72px; height: 72px; border-radius: 50%; border: 3px solid #ffd54a; object-fit: cover; box-shadow: 0 0 0 2px #7a4a06, 0 0 20px rgba(255,213,74,.7), 0 5px 12px rgba(0,0,0,.6); background: #222; }
+  .seat.active .avring img { border-color: #ffd54a; box-shadow: 0 0 0 2px #7a4a06, 0 0 20px rgba(255,213,74,.7), 0 5px 12px rgba(0,0,0,.6); }
+  /* حلقه دایره‌ای دور بازیکن فعال حذف شد (درخواست کاربر) */
+  .turnRing { display: none; }
+  .crownTag { position: absolute; top: -15px; left: 50%; right: auto; transform: translateX(-50%) rotate(-8deg); font-size: 26px; z-index: 5; filter: drop-shadow(0 2px 2px rgba(0,0,0,.45)); }
+  @keyframes crownWiggle { 50% { transform: translateX(-50%) rotate(8deg); } }
+  .plate { margin-top: -13px; position: relative; z-index: 4; display: flex; flex-direction: column; align-items: center; gap: 2px; } .pname { font-size: 14px; font-weight: 900; color: #3a2200; background: linear-gradient(180deg,#fff3c4,#ffc93c); padding: 2px 14px; border-radius: 12px; border: 2px solid rgba(255,255,255,.65); box-shadow: 0 0 14px rgba(255,201,60,.85), 0 3px 6px rgba(0,0,0,.5); text-shadow: 0 1px 0 rgba(255,255,255,.6); display: inline-block; max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* صندلی حریف پایین-راست: جمع‌وجور تا روی دست نرود */
+  #seatRight .plate { max-width: 70px; margin: -13px auto 0; display: flex; flex-direction: column; align-items: center; gap: 1px; }
+  #seatRight .pname { max-width: 66px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; padding: 2px 6px; font-size: 12px; }
+  #seatRight .plate .lvlmini { margin: 0; }
+  /* سطح هر بازیکن زیر اسم، بدون هم‌پوشانی */
+  .plate .lvlmini { display: inline-block; margin: 0; position: static; z-index: 5; vertical-align: middle; }
+  .plate .lvlb, .plate .lvlon { font-size: 11px; font-weight: 900; color: #fff; background: linear-gradient(180deg,#7c3aed,#4c1d95); border: 2px solid rgba(255,255,255,.7); border-radius: 10px; padding: 2px 9px; box-shadow: 0 0 10px rgba(139,92,246,.9), 0 2px 4px rgba(0,0,0,.5); text-shadow: 0 1px 2px #000; white-space: nowrap; }
+  .plate .lvlon { background: linear-gradient(180deg,#0ea5a5,#075e5e); box-shadow: 0 0 10px rgba(55,224,200,.9), 0 2px 4px rgba(0,0,0,.5); }
+  .bubble { position: absolute; bottom: 100%; right: 50%; transform: translateX(50%); background: #fff; color: #222; font-size: 20px; padding: 4px 10px; border-radius: 14px; white-space: nowrap; z-index: 9; box-shadow: 0 4px 10px rgba(0,0,0,.5); animation: pop .25s; max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
+  /* حباب یار بالا-راست: بالای سر جا نیست، پایین دایره باز می‌شود */
+  #seatTop .bubble { top: calc(100% + 2px); bottom: auto; }
+  #seatTop .bubble::after { top: auto; bottom: 100%; border-top-color: transparent; border-bottom-color: #ffd54a; }
+  .bubble.txt { font-size: 12px; font-weight: 700; }
+  #seatBottom .bubble { bottom: auto; top: -40px; }
+  .cardstack { display: flex; justify-content: center; margin-top: 2px; min-height: 22px; }
+  .cardstack.edge { flex-direction: row; justify-content: center; margin-top: 6px; min-height: 30px; }
+  .cardstack.edge .cb { width: 18px; height: 26px; margin: 0 -13px 0 0; }
+  .cardstack.edge .cb:first-child { margin-right: 0; }
+  #stackTop .cb { margin-right: -11px; }
+  #stackTop .cb:first-child { margin-right: 0; }
+  .cb { width: 16px; height: 22px; border-radius: 3px; margin-right: -9px; position: relative; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #f3ecd9; background-color: #10294f; background-image: radial-gradient(circle at 50% 38%, rgba(255,255,255,.32) 0 24%, rgba(255,255,255,0) 62%), repeating-linear-gradient(45deg, rgba(255,255,255,.14) 0 2px, rgba(255,255,255,0) 2px 5px), repeating-linear-gradient(-45deg, rgba(0,0,0,.24) 0 2px, rgba(0,0,0,0) 2px 5px), linear-gradient(135deg, var(--bb1,#2f74c0), var(--bb2,#0d2547)); box-shadow: inset 0 0 0 1px rgba(0,0,0,.45), inset 0 0 0 2px rgba(255,213,90,.8), inset 0 0 8px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.5); }
+  .cb::after { content: "♠"; color: #ffe9a8; text-shadow: 0 1px 2px rgba(0,0,0,.8), 0 0 4px rgba(255,213,90,.55); line-height: 1; pointer-events: none; font-size: 10px; }
+  .cb.blue, .minicard.blue { --bb1: #2f74c0; --bb2: #0d2547; }
+  .cb.purple, .minicard.purple { --bb1: #8b46f0; --bb2: #341362; }
+  .cb.gold, .minicard.gold { --bb1: #ffd970; --bb2: #8a5f06; }
+  .cb.emerald, .minicard.emerald { --bb1: #14b8a6; --bb2: #043b36; }
+  .cb.ruby, .minicard.ruby { --bb1: #ef4d68; --bb2: #570a18; }
+  .cb.gold::after, .minicard.gold::after { color: #6b3a05; text-shadow: 0 1px 1px rgba(255,255,255,.6); }
+  .cardstack.edge .cb::after { font-size: 12px; }
+  .cb.shopback { width: 100%; height: 54px; border-radius: 10px; margin: 0; }
+  .cb.shopback::after { font-size: 26px; }
+  .trickchips { display: flex; gap: 3px; justify-content: center; margin-top: 3px; min-height: 16px; }
+  .chip { width: 15px; height: 15px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff8b99, #c81e3a); border: 2px dashed #fff; box-shadow: 0 2px 4px rgba(0,0,0,.5); animation: pop .3s; }
+  .chip.us { background: radial-gradient(circle at 35% 35%, #9dff6e, #1d8a44); }
+  /* وسط میز — هر کارت جلوی صندلی صاحبش: من پایین، یار بالا، حریف‌ها راست و چپ وسط */
+  #centerZone { position: absolute; inset: 92px 0 286px; display: block; z-index: 4; } /* بالاتر از دست خودم تا کارتِ من زیر بادبزن نرود */
+  #centerZone .pslot { position: absolute; margin: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; }
+  #centerZone .pslot .pcard { position: relative; }
+  #midRow { display: contents; }
+  #playedTop { top: 16px; left: 50%; transform: translateX(-50%); z-index: 1; }
+  #playedBottom { bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 4; }
+  #playedLeft { left: 78px; top: 50%; transform: translateY(-50%); z-index: 2; }
+  #playedRight { right: 78px; top: 50%; transform: translateY(-50%); z-index: 3; }
+  /* (پلاک اسم زیر کارت حذف شد — به درخواست کاربر) */
+  #centerZone .pslot .pcard { box-shadow: 0 12px 22px rgba(0,0,0,.55), 0 2px 6px rgba(0,0,0,.45); } /* سایه واقعی کارت خوابیده روی میز */
+  #centerZone .pslot .pcard.land { animation: settleSoft .3s ease-out; } /* نشستن نامحسوس کارت تازه — بدون فلش و پرش */
+  @keyframes settleSoft { from { translate: 0 -6px; scale: 1.008; } to { translate: 0 0; scale: 1; } }
+  #centerZone .pslot .pcard.won { animation: wonGlow 1.15s ease-in-out 1; } /* درخشش آرام کارت برنده */
+  @keyframes wonGlow { 0% { box-shadow: 0 12px 22px rgba(0,0,0,.55); } 35% { box-shadow: 0 0 14px rgba(255,213,90,.45), 0 12px 22px rgba(0,0,0,.55); } 100% { box-shadow: 0 12px 22px rgba(0,0,0,.55); } }
+  /* (جای هر صندلی وسط میز بالاتر با position مشخص شده) */
+  /* تابلوی یکپارچه بردها + حکم — وسط، بالاترین جا، پس‌زمینه مدرن، بدون فاصله */
+  #scoreBoard { position: absolute; top: 8px; right: 50%; transform: translateX(50%); z-index: 6; display: flex; align-items: stretch; gap: 0; padding: 4px 6px; border-radius: 20px; white-space: nowrap; overflow: hidden; max-width: calc(100% - 8px);
+    background: linear-gradient(135deg, rgba(14,20,40,.97) 0%, rgba(8,10,26,.97) 45%, rgba(40,20,16,.97) 100%);
+    border: 2px solid #ffd54a; outline: 1px solid rgba(255,213,74,.6); outline-offset: -5px;
+    box-shadow: 0 0 26px rgba(255,190,70,.55), 0 6px 18px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.35), inset 0 -10px 18px rgba(0,0,0,.4); }
+  #scoreBoard::after { content: ""; position: absolute; top: 0; bottom: 0; width: 44px; background: linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent); right: -60px; animation: boardShine 3.6s ease-in-out infinite; pointer-events: none; }
+  @keyframes boardShine { 0%,55% { right: 110%; } 100% { right: -40%; } }
+  #scoreBoard .sb-win { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2px 12px; line-height: 1.15; }
+  #scoreBoard .sb-win i { font-style: normal; font-size: 10px; font-weight: 800; color: #ffe9a8; opacity: .9; white-space: nowrap; }
+  #scoreBoard .sb-win b { font-size: 25px; line-height: 1.1; }
+  #scoreBoard .sb-win.usw b { color: #9dff6e; text-shadow: 0 0 12px rgba(157,255,110,.9); }
+  #scoreBoard .sb-win.tmw b { color: #ff8b99; text-shadow: 0 0 12px rgba(255,139,153,.9); }
+  /* سربرگ خلاقانه: پر درشت هر تیم + دایره‌های پیشرفت برد + برق تیم پیشتاز */
+  #scoreBoard .sb-trow { display: flex; align-items: baseline; gap: 4px; }
+  #scoreBoard .sb-trow b { font-size: 25px; line-height: 1.1; }
+  #scoreBoard .sb-trow small { font-size: 10px; font-weight: 900; color: #ffd54a; }
+  #scoreBoard .usw .sb-trow b { color: #9dff6e; text-shadow: 0 0 12px rgba(157,255,110,.9); }
+  #scoreBoard .tmw .sb-trow b { color: #ff8b99; text-shadow: 0 0 12px rgba(255,139,153,.9); }
+  #scoreBoard .sb-trow b.bump { animation: sbBump .45s; }
+  @keyframes sbBump { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+  .sb-pips { display: flex; gap: 3px; margin: 3px 0 2px; min-height: 8px; justify-content: center; }
+  .sb-pips i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.14); border: 1px solid rgba(255,213,74,.55); }
+  .sb-pips i.on { background: radial-gradient(circle at 35% 35%,#fff3c4,#ffc93c); box-shadow: 0 0 7px rgba(255,201,60,.95); }
+  .sb-wline { font-size: 10px; font-weight: 900; color: #ffe9a8; white-space: nowrap; }
+  .sb-wline b { font-size: 13px !important; }
+  #scoreBoard .sb-win.lead { background: linear-gradient(180deg,rgba(255,213,74,.22),transparent); border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(255,213,74,.65), 0 0 12px rgba(255,213,74,.35); }
+  #scoreBoard .sb-div { width: 2px; margin: 6px 0; border-radius: 2px; background: linear-gradient(180deg,transparent,#ffd54a 30%,#ffd54a 70%,transparent); box-shadow: 0 0 6px rgba(255,213,74,.7); }
+  #scoreBoard .sb-mid { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2px 8px; }
+  #scoreBoard .sb-trumplbl { font-size: 9px; font-weight: 900; color: #ffd54a; line-height: 1.2; text-shadow: 0 0 8px rgba(255,213,74,.8); }
+  /* مدال پرهای هر تیم — چسبیده به لبه: نشان، عدد، نوار پیشرفت */
+  .sidewin { position: absolute; z-index: 6; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 62px; padding: 9px 8px 10px; line-height: 1.2; color: #ffe9a8; font-weight: 900;
+    border: 2px solid #ffd54a; }
+  .sidewin.us { right: 0; top: 196px; bottom: auto; transform: none; border-right: none; border-radius: 16px 0 0 16px;
+    background: linear-gradient(135deg, rgba(10,42,25,.96), rgba(5,18,11,.96));
+    box-shadow: -5px 0 20px rgba(57,198,106,.45), inset 0 1px 0 rgba(255,255,255,.25); }
+  .sidewin.them { left: 0; top: calc(42% + 72px); transform: none; border-left: none; border-radius: 0 16px 16px 0;
+    background: linear-gradient(135deg, rgba(52,11,20,.96), rgba(22,6,10,.96));
+    box-shadow: 5px 0 20px rgba(210,31,60,.45), inset 0 1px 0 rgba(255,255,255,.25); }
+  .sw-ico { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; line-height: 1;
+    background: radial-gradient(circle at 35% 30%, #e6ffe9, #37c26a 60%, #0c5a28); border: 2px solid #fff3c4; box-shadow: 0 0 12px rgba(57,198,106,.8); }
+  .sidewin.them .sw-ico { background: radial-gradient(circle at 35% 30%, #ffd0d6, #d21f3c 60%, #5c0a18); border-color: #ffc9ce; box-shadow: 0 0 12px rgba(210,31,60,.8); }
+  .sidewin i { font-style: normal; font-size: 10px; opacity: .9; white-space: nowrap; }
+  .sidewin b { font-size: 26px; line-height: 1.1; }
+  .sidewin.us b { color: #9dff6e; text-shadow: 0 0 12px rgba(157,255,110,.9); }
+  .sidewin.them b { color: #ff8b99; text-shadow: 0 0 12px rgba(255,139,153,.9); }
+  .sidewin b.pulse { animation: pilePulse .5s; }
+  .sidewin small { font-size: 10px; color: #ffd54a; }
+  .sw-bar { width: 46px; height: 5px; background: rgba(0,0,0,.6); border: 1px solid rgba(255,213,74,.5); border-radius: 3px; overflow: hidden; margin-top: 2px; }
+  .sw-bar i { display: block; height: 100%; width: 0; }
+  .sidewin.us .sw-bar i { background: linear-gradient(90deg,#37c26a,#9dff6e); box-shadow: 0 0 6px rgba(157,255,110,.8); }
+  .sidewin.them .sw-bar i { background: linear-gradient(90deg,#d21f3c,#ff8b99); box-shadow: 0 0 6px rgba(255,139,153,.8); }
+  @media (max-width: 400px) { .sidewin { min-width: 50px; padding: 7px 6px 8px; } .sidewin b { font-size: 22px; } .sw-ico { width: 27px; height: 27px; font-size: 15px; } .sw-bar { width: 38px; } .sidewin.us { bottom: auto; top: 188px; } }
+  @media (min-width: 401px) { .sidewin { min-width: 56px; padding: 6px 7px 8px; } .sidewin i { font-size: 9px; } .sidewin b { font-size: 23px; } .sidewin small { font-size: 9px; } .sw-ico { width: 29px; height: 29px; font-size: 16px; } .sw-bar { width: 42px; } .sidewin.us { bottom: auto; top: 196px; } }
+  @media (max-height: 520px) { .sidewin.them { top: calc(42% + 56px); } .sidewin.us { bottom: auto; top: 164px; } .sidewin { min-width: 46px; padding: 5px 6px 7px; } .sidewin b { font-size: 19px; } .sw-ico { width: 25px; height: 25px; font-size: 14px; } .sw-bar { width: 36px; } }
+  #sbTarget { font-size: 10px; font-weight: 900; color: #5b3a00; background: linear-gradient(180deg,#fff3c4,#ffc93c); border-radius: 9px; padding: 1px 10px; margin-top: 3px; position: relative; z-index: 2; box-shadow: 0 0 10px rgba(255,201,60,.7); white-space: nowrap; }
+  /* کارت گرافیکی نمایش حکم */
+  #sbTrump.tcard { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 38px; height: 46px; background: linear-gradient(180deg,#ffffff,#ffe9c4); border: none; border-radius: 10px; box-shadow: 0 0 14px rgba(255,213,74,.85), 0 3px 6px rgba(0,0,0,.5), inset 0 1px 0 #fff; color: #1a1a2e; line-height: 1.15; padding: 2px 5px; position: relative; overflow: hidden; }
+  #sbTrump.tcard::after { content: ""; position: absolute; top: 0; bottom: 0; width: 22px; background: linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent); right: -30px; animation: tcardShine 3s ease-in-out infinite; }
+  @keyframes tcardShine { 0%,55% { right: 110%; } 100% { right: -40%; } }
+  #sbTrump.tcard b { font-size: 20px; }
+  #sbTrump.tcard small { font-size: 10px; font-weight: 900; }
+  #sbTrump.tcard.red { color: #d21f3c; border-color: #ff8b99; box-shadow: 0 0 14px rgba(255,90,90,.85), 0 3px 6px rgba(0,0,0,.5), inset 0 1px 0 #fff; }
+  /* آواتار خودم — چسبیده به اسم در پلاک، در امتداد نام/امتیاز/لیگ */
+  #seatBottom #handWrap { order: 2; position: relative; width: 100%; max-width: 100%; display: flex; justify-content: center; }
+  #seatBottom #hand { width: 100%; max-width: 100%; }
+  #seatBottom .plate.you { order: 4; }
+  #seatBottom .tmbar.me { order: 5; }
+  #seatBottom #handBar { order: 6; }
+  #seatBottom .plate.you { pointer-events: none; z-index: 7; margin: 2px 0 0; white-space: nowrap; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 6px; }
+  #seatBottom .plate.you .avring.me { pointer-events: none; line-height: 0; position: relative; margin: 0; flex-shrink: 0; }
+  #seatBottom .plate.you .avring.me img { width: 40px !important; height: 40px !important; }
+  #seatBottom .plate.you #myTimer { min-width: 24px; height: 24px; font-size: 12px; top: -6px; left: -6px; }
+  @media (max-width: 400px){ #seatBottom .plate.you .avring.me img { width: 36px !important; height: 36px !important; } }
+  @media (max-height: 520px){ #seatBottom .plate.you .avring.me img { width: 34px !important; height: 34px !important; } }
+  #seatBottom .plate.you .pname { max-width: 110px; overflow: hidden; text-overflow: ellipsis; }
+  #seatBottom .plate.you .tsub { display: flex; align-items: center; gap: 4px; }
+  #seatBottom .plate.you .tleague { font-size: 10px; font-weight: 900; color: #3a2200; background: linear-gradient(180deg,#fff3c4,#ffc93c); border: 1.5px solid #fff3c4; border-radius: 20px; padding: 1px 9px; box-shadow: 0 0 10px rgba(255,213,90,.85), 0 2px 5px rgba(0,0,0,.5); white-space: nowrap; }
+  #seatBottom .plate.you .lvlb { font-size: 11px; font-weight: 900; color: #fff; background: linear-gradient(180deg,#7c3aed,#4c1d95); border: 2px solid rgba(255,255,255,.7); border-radius: 10px; padding: 2px 9px; position: relative; z-index: 8; box-shadow: 0 0 10px rgba(139,92,246,.9), 0 2px 4px rgba(0,0,0,.5); text-shadow: 0 1px 2px #000; margin-right: 0; }
+  /* شمارش معکوس دور آواتار خودم — عدد طلایی روی حلقه داخل پلاک */
+  #myTimer { position: absolute; top: -8px; left: -8px; z-index: 9; min-width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 900; color: #3a2200; background: linear-gradient(180deg,#fff3c4,#ffc93c); border: 2px solid #fff; box-shadow: 0 0 14px rgba(255,213,74,.95), 0 3px 8px rgba(0,0,0,.6); pointer-events: none; padding: 0 4px; }
+  #myTimer.urgent { background: linear-gradient(180deg,#ff8b99,#c81e3a); color: #fff; border-color: #ffc9ce; animation: blink .7s infinite; }
+  /* عدد شمارش ۱۵ثانیه روی آواتار هر بازیکن (قانون یکسان برای همه) */
+  .seatTimerNum { position: absolute; top: -8px; left: -8px; z-index: 9; min-width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 900; color: #3a2200; background: linear-gradient(180deg,#fff3c4,#ffc93c); border: 2px solid #fff; box-shadow: 0 0 14px rgba(255,213,74,.95), 0 3px 8px rgba(0,0,0,.6); pointer-events: none; padding: 0 4px; }
+  .seatTimerNum.urgent { background: linear-gradient(180deg,#ff8b99,#c81e3a); color: #fff; border-color: #ffc9ce; animation: blink .7s infinite; }
+  #seatBottom #hand { margin-top: 0; position: relative; z-index: 1; }
+  .pcard { width: 72px; height: 102px; background: linear-gradient(180deg,#ffffff,#efefef); color: #111; border-radius: 11px; border: none; outline: none; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; box-shadow: 0 6px 14px rgba(0,0,0,.45); position: relative; }
+  .pcard.red { color: #d21f3c; }
+  .pcard .corner { position: absolute; display: flex; flex-direction: column; align-items: center; line-height: 1.05; }
+  .pcard .corner.tl { bottom: 4px; right: 5px; } .pcard .corner.br { top: 4px; left: 5px; }
+  .pcard .corner .r { font-size: 17px; } .pcard .corner .s { font-size: 13px; }
+  .pcard .big { font-size: 38px; line-height: 1; }
+  .pcard .face { font-size: 42px; line-height: 1; }
+  #hand { display: flex; justify-content: center; align-items: flex-end; min-height: 0; padding: 8px 8px 0 8px; direction: ltr; } /* چپ‌به‌راست تا نوار گوشه عدد هر کارت دیده شود؛ پدینگ متقارن تا ردیف وسط کادر بماند */
+  /* بادبزن پرگاری: کف کانتینر نقطه ثقل واحد، ته همه کارت‌ها یک نقطه (مثل دست انسان) */
+  #hand.comp { display: block; padding: 6px 8px 0; overflow: visible; }
+  #hand.comp .card { margin: 0 !important; box-shadow: 0 8px 16px rgba(0,0,0,.5); }
+  .card { width: 88px; height: 124px; background: linear-gradient(180deg,#ffffff,#efefef); color: #111; border-radius: 12px; margin-right: -62px; border: none; outline: none; box-shadow: 0 6px 14px rgba(0,0,0,.45); display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; position: relative; transition: transform .15s; flex-shrink: 0; }
+  .card:last-child { margin-right: 0; }
+  .card.red { color: #d21f3c; }
+  .card .corner { position: absolute; display: flex; flex-direction: column; align-items: center; line-height: 1.05; }
+  .card .corner.tl { bottom: 3px; right: 4px; } .card .corner.br { top: 3px; left: 4px; }
+  .card .corner .r { font-size: 19px; font-weight: 900; } .card .corner .s { font-size: 15px; }
+  .card .big { font-size: 44px; line-height: 1; text-shadow: 0 1px 0 rgba(0,0,0,.12); }
+  .card .face { font-size: 50px; line-height: 1; }
+  /* گوشه عدد کارت — بدون پس‌زمینه؛ فقط خود عدد/خال روی کارت */
+  .card .corner, .pcard .corner, #dailyGrid .dface .corner { z-index: 2; background: none; border-radius: 0; padding: 0; box-shadow: none; text-shadow: 0 0 4px #fff, 0 0 4px #fff; }
+  .pipsvg { position: absolute; left: 13%; top: 11%; width: 74%; height: 78%; pointer-events: none; } /* آیکون تک درخشنده وسط کارت */
+  .pipsvg.single { filter: drop-shadow(0 0 6px rgba(255,213,74,.55)) drop-shadow(0 3px 3px rgba(0,0,0,.35)); }
+  .pipimg { object-fit: contain; background: none; border-radius: 0; mix-blend-mode: multiply; } /* خال واقعی: سفید عکس با بدنه کارت یکی می‌شود — تک‌زمینه */
+  .courtsvg { display: none; } /* قدیمی: جایگزین شد با courtreal */
+  .courtreal { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; overflow: hidden; border: none; outline: none; box-shadow: none; pointer-events: none; background: linear-gradient(180deg,#fffdf6,#f6ecd4); } /* پرتره تمام‌رخ: یک‌تکه و بدون حاشیه */
+  .courtreal.courtimg { border: none; box-shadow: none; background: none; border-radius: 6px; } /* وسط دربار: فقط خود عکس */
+  .courtreal.courtimg img { border-radius: 6px; }
+  .courtreal img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .courtreal svg { width: 100%; height: 100%; display: block; fill: currentColor; }
+  .card.playable { box-shadow: 0 10px 18px rgba(0,0,0,.5), 0 0 16px #ffd54a, inset 0 0 0 1.5px #ffd54a; filter: brightness(1.06); cursor: pointer; } /* کارت مجاز: فقط برق طلایی، بدون هیچ حرکتی */
+  .card.playable:active { transform: translateY(-4px) scale(.96); }
+  .card.dim { filter: brightness(.88); }
+  #handBar { display: flex; gap: 6px; align-items: center; justify-content: center; padding: 2px 0 4px; min-height: 6px; }
+  #handBar button { width: 40px; height: 36px; border-radius: 10px; border: 1px solid rgba(255,255,255,.35); background: rgba(0,0,0,.55); font-size: 19px; }
+  /* چت/ایموجی — بالا سمت چپ میز، ردیف شناور خلاقانه */
+  #sideRail { position: absolute; left: 6px; top: 8px; z-index: 7; display: flex; flex-direction: row; gap: 8px; }
+  #sideRail button { width: 44px; height: 44px; border-radius: 50%; border: 2px solid rgba(125,211,252,.65); background: linear-gradient(180deg, rgba(35,52,92,.94), rgba(12,18,38,.94)); color: #ffe9a8; font-size: 20px; box-shadow: 0 0 14px rgba(56,189,248,.45), 0 4px 10px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.3); padding: 0; display: flex; align-items: center; justify-content: center; animation: railFloat 3s ease-in-out infinite; }
+  #sideRail button:nth-child(2) { animation-delay: 1.5s; border-color: rgba(255,213,90,.65); box-shadow: 0 0 14px rgba(255,201,60,.45), 0 4px 10px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.3); }
+  #sideRail button img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; pointer-events: none; }
+  @keyframes railFloat { 50% { transform: translateY(-3px); } }
+  @media (max-width: 430px) { #sideRail { top: 94px; left: 4px; } #sideRail button { width: 40px; height: 40px; font-size: 18px; } }
+  #sideRail button:active { transform: scale(.9); }
+  #sideRail svg { width: 24px; height: 24px; }
+  /* پنل چت/ایموجی — شیت کناری راست */
+  #emojiPanel, #chatPanel { padding: 0; }
+  #emojiPanel .dlg, #chatPanel .dlg { position: absolute; right: 0; top: 0; bottom: 0; margin: 0; width: min(300px, 82vw); max-height: none; height: 100dvh; border-radius: 18px 0 0 18px; animation: sheetIn .25s ease; overflow-y: auto; }
+  @keyframes sheetIn { from { transform: translateX(90px); opacity: 0; } }
+  #turnHint { font-size: 10px; color: #ffd54a; background: rgba(0,0,0,.6); padding: 2px 10px; border-radius: 12px; animation: blink 1.2s infinite; }
+  #deckStack { position: absolute; left: 10px; bottom: 270px; text-align: center; }
+  .minicard { width: 30px; height: 40px; border-radius: 5px; margin: -34px auto 0; position: relative; display: flex; align-items: center; justify-content: center; border: 1px solid #f3ecd9; background-color: #10294f; background-image: radial-gradient(circle at 50% 38%, rgba(255,255,255,.32) 0 24%, rgba(255,255,255,0) 62%), repeating-linear-gradient(45deg, rgba(255,255,255,.14) 0 2px, rgba(255,255,255,0) 2px 5px), repeating-linear-gradient(-45deg, rgba(0,0,0,.24) 0 2px, rgba(0,0,0,0) 2px 5px), linear-gradient(135deg, var(--bb1,#2f74c0), var(--bb2,#0d2547)); box-shadow: inset 0 0 0 1px rgba(0,0,0,.45), inset 0 0 0 2px rgba(255,213,90,.85), inset 0 0 10px rgba(0,0,0,.5), 0 2px 4px rgba(0,0,0,.5); }
+  .minicard::after { content: "♠"; color: #ffe9a8; text-shadow: 0 1px 2px rgba(0,0,0,.8), 0 0 5px rgba(255,213,90,.55); line-height: 1; pointer-events: none; font-size: 17px; }
+  .minicard:first-child { margin-top: 0; }
+  #deckStack span { font-size: 11px; background: rgba(0,0,0,.6); border-radius: 8px; padding: 0 8px; }
+  #trickChipsUs { position: absolute; left: 50px; right: auto; bottom: 270px; flex-direction: column; display: none; }
+  @keyframes pilePulse { 30% { transform: scale(1.35); } }
+  /* کارت پرنده به وسط میز */
+  .flycard { position: fixed; z-index: 90; pointer-events: none; margin: 0 !important; transition: transform .6s cubic-bezier(.33,.66,.45,1); box-shadow: 0 18px 34px rgba(0,0,0,.55), 0 4px 10px rgba(0,0,0,.4); will-change: transform; }
+  #toast { position: fixed; bottom: 110px; right: 50%; transform: translateX(50%); background: rgba(0,0,0,.88); border: 1px solid #ffd54a; padding: 10px 18px; border-radius: 14px; font-size: 14px; z-index: 90; white-space: nowrap; animation: pop .2s; }
+  /* overlays */
+  .overlay { position: fixed; inset: 0; background: rgba(8,3,20,.78); display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 50; }
+  .overlay.trans { background: transparent; pointer-events: none; }
+  .dlg { width: min(420px, 94vw); max-height: 92dvh; overflow: auto; background: linear-gradient(180deg, rgba(44,17,87,.82), rgba(24,8,50,.82)); border: none; border-radius: 20px; padding: 16px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.7); backdrop-filter: blur(14px); }
+  .dlg.sheet { text-align: right; } .dlg.wide { width: min(520px, 96vw); text-align: right; }
+  .dlg h3 { margin: 0 0 10px; }
+  #trumpTimer { height: 16px; background: rgba(255,255,255,.15); border-radius: 9px; position: relative; overflow: hidden; margin: 6px 0 2px; }
+  #trumpTimerFill { height: 100%; width: 100%; background: linear-gradient(90deg,#37c26a,#ffd54a,#ff6b7a); }
+  #trumpTimerTxt { position: absolute; inset: 0; font-size: 11px; font-weight: 800; line-height: 16px; }
+  #trumpPreview { display: flex; justify-content: center; gap: 5px; margin: 8px 0; }
+  /* انتخاب حکم — ۴ کارت عکسی مدرن در یک ردیف جمع‌وجور */
+  .suit-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; max-width: 340px; margin: 0 auto; }
+  .suit-grid button { padding: 5px; border-radius: 14px; border: none; background: linear-gradient(180deg,#2a1650,#0e0a24); display: flex; flex-direction: column; align-items: center; gap: 4px; position: relative; overflow: hidden; box-shadow: 0 0 16px rgba(255,213,74,.45), 0 4px 0 #6e4a0a, 0 8px 16px rgba(0,0,0,.45); animation: suitGlow 1.8s ease-in-out infinite; }
+  .suit-grid button:nth-child(2) { animation-delay: .2s; } .suit-grid button:nth-child(3) { animation-delay: .4s; } .suit-grid button:nth-child(4) { animation-delay: .6s; }
+  .suit-grid button.rd { border-color: #ff8b99; box-shadow: 0 0 16px rgba(255,90,90,.5), 0 4px 0 #6e1a1a, 0 8px 16px rgba(0,0,0,.45); }
+  .suit-grid button img { width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 9px; display: block; }
+  .suit-grid button small { font-size: 12px; font-weight: 800; color: #ffe9a8; }
+  @keyframes suitGlow { 50% { filter: brightness(1.09); box-shadow: 0 0 32px rgba(255,213,74,.85), 0 5px 0 #b98a1e, 0 10px 20px rgba(0,0,0,.45); } }
+  .suit-grid button:active { transform: translateY(3px) scale(.96); }
+  @media (max-width: 400px){ .suit-grid { gap: 6px; } .suit-grid button small { font-size: 11px; } }
+  .announce-card { background: linear-gradient(180deg,#0e8f83,#075e56); border: 3px solid #ffd56a; border-radius: 18px; padding: 10px 22px; font-size: 19px; font-weight: 900; box-shadow: 0 0 40px rgba(20,200,180,.5); animation: pop .3s; }
+  #emojiGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 0; }
+  #emojiGrid button { font-size: 30px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); border-radius: 12px; padding: 6px; }
+  #chatList button { display: block; width: 100%; margin: 6px 0; padding: 10px; border-radius: 12px; border: 1px solid #7c3aed; background: rgba(124,58,237,.2); color: #fff; font-size: 14px; }
+  #scoreTable { font-size: 14px; line-height: 2; }
+  #endCrown { font-size: 64px; } .dlg.end h2 { margin: 4px 0; font-size: 28px; }
+  .reward-row { display: flex; gap: 16px; justify-content: center; font-size: 20px; font-weight: 800; margin: 10px 0; }
+  .reward-row img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 2px solid #ffd54a; vertical-align: -10px; }
+  .dlg.end.won .reward-row b { color: #9dff6e; text-shadow: 0 0 12px rgba(157,255,110,.9); }
+  .dlg.end.lost .reward-row b { color: #ff8b99; text-shadow: 0 0 12px rgba(255,120,140,.9); }
+  .dlg.end.lost .reward-row img { border-color: #ff8b99; box-shadow: 0 0 12px rgba(255,120,140,.5); }
+  .dlg.end.won .reward-row img { box-shadow: 0 0 12px rgba(157,255,110,.5); }
+  .coach-card { background: rgba(0,0,0,.9); border: 2px solid #37c26a; border-radius: 16px; padding: 14px; max-width: 340px; pointer-events: auto; }
+  #coach { align-items: flex-start; padding-top: 84px; }
+  .coach-card .row { display: flex; gap: 8px; } .coach-card .primary, .coach-card .ghost { width: auto; flex: 1; }
+  .srow { display: flex; align-items: center; justify-content: space-between; margin: 10px 0; }
+  .help { font-size: 13px; line-height: 2; }
+  #shopItems { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+  .shopitem { background: rgba(255,255,255,.07); border: 1px solid #7c3aed; border-radius: 12px; padding: 8px; text-align: center; font-size: 13px; }
+  .shopitem img { width: 54px; height: 54px; border-radius: 12px; object-fit: cover; }
+  .shopitem button { margin-top: 4px; width: 100%; padding: 7px; border-radius: 9px; border: none; background: linear-gradient(180deg,#ffb340,#e08a16); font-weight: 800; }
+  .shopitem button.owned { background: #37c26a; }
+  .boardrow { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.06); border-radius: 12px; padding: 6px 10px; margin: 6px 0; }
+  .boardrow img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #ffd54a; }
+  .boardrow .rk { width: 26px; font-weight: 900; color: #ffd54a; text-align: center; }
+  .boardrow b { margin-right: auto; color: #ffd54a; }
+.lgcur { display: flex; gap: 10px; align-items: center; background: rgba(255,255,255,.06); border: 1px solid rgba(232,182,76,.5); border-radius: 14px; padding: 10px; margin: 8px 0; }
+.lgcur .lg.big { font-size: 44px; line-height: 1; filter: drop-shadow(0 3px 6px rgba(0,0,0,.6)); }
+.lgcur b { font-size: 18px; color: #ffe9a8; }
+.lgbar { height: 10px; background: rgba(0,0,0,.55); border: 1px solid rgba(232,182,76,.6); border-radius: 6px; overflow: hidden; margin-top: 6px; min-width: 180px; }
+.lgbar div { height: 100%; background: linear-gradient(90deg,#ffb300,#ffe082,#37e0c8); }
+.lgrow { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 6px 10px; margin: 5px 0; }
+.lgrow .lg { font-size: 26px; line-height: 1; }
+.lgrow .lgn { flex: 1; font-weight: 900; font-size: 14px; display: flex; flex-direction: column; align-items: flex-start; }
+.lgrow .lgn small { font-weight: 400; font-size: 11px; color: #c9b3e8; }
+.lgrow .lgr { font-size: 12px; color: #9dff6e; font-weight: 800; white-space: nowrap; }
+.lgrow .lgst { font-size: 11px; color: #ffe9a8; white-space: nowrap; }
+.lgrow.cur { border-color: #ffd54a; box-shadow: 0 0 14px rgba(255,213,90,.5); background: rgba(255,213,90,.08); }
+.lgrow.done { opacity: .85; }
+  .prow { display: flex; gap: 10px; align-items: center; } .prow img { width: 64px; height: 64px; border-radius: 50%; border: 2px solid #ffd54a; object-fit: cover; }
+  #profName { width: 100%; padding: 9px; border-radius: 10px; border: 1px solid #7c3aed; background: rgba(0,0,0,.4); color: #fff; font-size: 15px; }
+  #regSheet .dlg input { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #7c3aed; background: rgba(0,0,0,.4); color: #fff; font-size: 15px; margin: 5px 0; box-sizing: border-box; }
+  #regSheet .primary { margin-top: 8px; }
+  #avatarPick { display: flex; gap: 8px; margin: 6px 0 10px; } #avatarPick img { width: 52px; height: 52px; border-radius: 50%; border: 2px solid transparent; object-fit: cover; }
+  #avatarPick img.on { border-color: #ffd54a; box-shadow: 0 0 10px #ffd54a; }
+  #dailyGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-width: 300px; margin: 8px auto; }
+  #dailyGrid .dcard { aspect-ratio: 3/4; perspective: 700px; cursor: pointer; }
+  .kotburst { position: absolute; inset: 0; pointer-events: none; z-index: 20; overflow: hidden; }
+  .kotburst span { position: absolute; font-size: 26px; animation: burst 1.6s ease-out forwards; }
+  @keyframes burst { from { transform: translateY(20px) scale(.5); opacity: 1; } to { transform: translateY(-160px) scale(1.4) rotate(40deg); opacity: 0; } }
+  @media (max-width: 400px) { .card { width: 72px; height: 102px; margin-right: -50px; border-radius: 10px; } .card .corner .r { font-size: 16px; } .card .corner .s { font-size: 13px; } .card .big { font-size: 36px; } .card .face { font-size: 38px; } .card .corner.tl { right: 4px; } .card .corner.br { left: 4px; } .neon-title { font-size: 52px; } .pcard { width: 62px; height: 88px; } .pcard .big { font-size: 32px; } .pcard .face { font-size: 34px; } #centerZone { inset: 188px 0 238px; }
+  #playedLeft { left: 58px; } #playedRight { right: 58px; } #playedTop { top: 12px; } #playedBottom { bottom: 10px; } #hand { min-height: 0; } #scoreBoard { top: 8px; padding: 3px 4px; } #scoreBoard .sb-win { padding: 2px 6px; } #scoreBoard .sb-mid { padding: 2px 5px; } #scoreBoard .sb-win b { font-size: 22px; } #scoreBoard .sb-trow b { font-size: 20px; } #sbTarget { font-size: 10px; } #sbTrump.tcard { min-width: 34px; height: 44px; } #sbTrump.tcard b { font-size: 19px; } #sbTrump.tcard small { font-size: 9px; } }
+  @media (max-height: 520px) {
+    .card { width: 60px; height: 84px; margin-right: -42px; border-radius: 8px; }
+    .card .corner .r { font-size: 13px; } .card .corner .s { font-size: 11px; }
+    .card .big { font-size: 30px; } .card .face { font-size: 32px; }
+    .pcard { width: 48px; height: 68px; border-radius: 7px; }
+    .pcard .corner .r { font-size: 11px; } .pcard .corner .s { font-size: 9px; }
+    .pcard .big { font-size: 22px; } .pcard .face { font-size: 24px; }
+    #centerZone { inset: 140px 0 202px; }
+    #hand { min-height: 0; padding-top: 4px; }
+    #seatTop { top: 70px; right: 4px; } #seatLeft { top: 42%; left: 4px; } #seatRight { right: 4px; bottom: 112px; }
+    .avring img { width: 52px; height: 52px; }
+    #seatBottom .avring.me img { width: 58px; height: 58px; }
+    #seatBottom #handWrap { margin-top: 90px; }
+    #scoreBoard { top: 8px; padding: 3px 4px; }
+    #scoreBoard .sb-win { font-size: 10px; padding: 2px 8px; } #scoreBoard .sb-win b { font-size: 20px; } #scoreBoard .sb-trow b { font-size: 19px; }
+    #sbTarget { font-size: 9px; } #sbTrump.tcard { height: 40px; min-width: 32px; } #sbTrump.tcard b { font-size: 17px; }
+    #deckStack, #trickChipsUs { bottom: 200px; }
+  }
+  /* آواتار روی کارت — ریسپانسیو */
+  @media (max-width: 400px) {
+    #seatBottom .avring.me img { width: 64px; height: 64px; }
+  }
+  @media (max-height: 520px) {
+    #seatBottom .avring.me img { width: 52px; height: 52px; }
+  }
+</style>
+<style id="proSkin">
+/* ===== دستینو PRO — لایه گرافیکی ===== */
+button { transition: transform .08s ease, filter .15s ease, box-shadow .15s ease; }
+button:active { transform: scale(.93); filter: brightness(1.15); }
+.primary { background: linear-gradient(180deg,#ffd54a,#e08a16 60%,#b96a0b); color: #3a2200; font-weight: 900; border: 2px solid #fff3c4; box-shadow: 0 4px 0 #7a4a06, 0 8px 20px rgba(0,0,0,.5), inset 0 1px 0 #fff8; text-shadow: 0 1px 0 #fff6; }
+.primary:active { transform: translateY(2px) scale(.97); box-shadow: 0 1px 0 #7a4a06, 0 4px 10px rgba(0,0,0,.5); }
+.ghost { background: rgba(255,255,255,.08); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.35); box-shadow: inset 0 1px 0 rgba(255,255,255,.2); }
+.ghost:active { transform: scale(.95); background: rgba(255,255,255,.16); }
+.mode-card { position: relative; overflow: hidden; backdrop-filter: blur(8px); }
+.mode-card::after { content: ""; position: absolute; top: 0; bottom: 0; width: 60px; background: linear-gradient(100deg,transparent,rgba(255,255,255,.25),transparent); right: -80px; animation: cardShine 4s ease-in-out infinite; }
+@keyframes cardShine { 0%,60% { right: 110%; } 100% { right: -30%; } }
+.mode-card:active { transform: scale(.97); }
+.mode-card .go { background: linear-gradient(180deg,#ffd54a,#e08a16); color: #3a2200; font-weight: 900; border: 1px solid #fff3c4; box-shadow: 0 3px 0 #7a4a06, 0 6px 14px rgba(0,0,0,.4); }
+.navbtn.on { color: #ffd54a; text-shadow: 0 0 12px rgba(255,213,90,.8); }
+.prof-chip, .coin-chip, .trophy-chip { background: rgba(10,20,18,.62); backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 4px 14px rgba(0,0,0,.45); }
+/* لوگو موشن نئونی */
+.neon-title { animation: tubeFlicker 6s infinite; }
+/* نئون واقعی + مهتابی: هسته سفیدداغ و هاله چندلایه، با قطع و وصلی */
+@keyframes tubeFlicker {
+  0%, 6% { opacity: 1; text-shadow: 0 0 2px #fff, 0 0 8px #ffd9a0, 0 0 18px #ff9a3c, 0 0 42px #ff7a1a, 0 0 82px #ff6a00, 0 3px 0 #5e3c07; }
+  7% { opacity: .1; text-shadow: none; }
+  8% { opacity: .9; text-shadow: 0 0 2px #fff, 0 0 8px #ffd9a0, 0 0 18px #ff9a3c, 0 0 42px #ff7a1a, 0 0 82px #ff6a00, 0 3px 0 #5e3c07; }
+  9% { opacity: .25; text-shadow: 0 0 2px rgba(255,255,255,.35), 0 0 8px rgba(255,154,60,.3), 0 3px 0 #2a1c05; }
+  10% { opacity: 1; text-shadow: 0 0 2px #fff, 0 0 8px #ffd9a0, 0 0 18px #ff9a3c, 0 0 42px #ff7a1a, 0 0 82px #ff6a00, 0 3px 0 #5e3c07; }
+  11% { opacity: .12; text-shadow: none; }
+  12%, 38% { opacity: 1; text-shadow: 0 0 2px #fff, 0 0 8px #ffd9a0, 0 0 18px #ff9a3c, 0 0 42px #ff7a1a, 0 0 82px #ff6a00, 0 3px 0 #5e3c07; }
+  39%, 46% { opacity: .32; text-shadow: 0 0 2px rgba(255,255,255,.35), 0 0 8px rgba(255,154,60,.3), 0 3px 0 #2a1c05; }
+  47% { opacity: 1; text-shadow: 0 0 2px #fff, 0 0 10px #ffe4b0, 0 0 24px #ffb14e, 0 0 56px #ff8a2a, 0 0 100px #ff7a00, 0 3px 0 #5e3c07; }
+  48% { opacity: .08; text-shadow: none; }
+  49% { opacity: .65; text-shadow: 0 0 2px rgba(255,255,255,.5), 0 0 10px rgba(255,170,80,.45), 0 3px 0 #3a2808; }
+  50%, 78% { opacity: 1; text-shadow: 0 0 2px #fff, 0 0 8px #ffd9a0, 0 0 18px #ff9a3c, 0 0 42px #ff7a1a, 0 0 82px #ff6a00, 0 3px 0 #5e3c07; }
+  79% { opacity: .18; text-shadow: none; }
+  80% { opacity: .45; text-shadow: 0 0 2px rgba(255,255,255,.35), 0 0 8px rgba(255,154,60,.3), 0 3px 0 #2a1c05; }
+  81%, 100% { opacity: 1; text-shadow: 0 0 2px #fff, 0 0 8px #ffd9a0, 0 0 18px #ff9a3c, 0 0 42px #ff7a1a, 0 0 82px #ff6a00, 0 3px 0 #5e3c07; }
+}
+/* لرزش زمین هنگام حکم */
+@keyframes quake { 0%,100% { transform: translate(0,0); } 20% { transform: translate(-7px,4px) rotate(-.4deg); } 40% { transform: translate(6px,-5px) rotate(.4deg); } 60% { transform: translate(-5px,-3px); } 80% { transform: translate(4px,3px); } }
+body.quake #app { animation: quake .55s ease; }
+body.quake #felt { box-shadow: inset 0 0 60px rgba(0,0,0,.55), 0 0 60px rgba(255,180,60,.55); }
+/* حباب چت گرافیکی */
+.bubble { background: linear-gradient(180deg,#fff,#ffe9c4); border: 2px solid #ffd54a; font-weight: 800; box-shadow: 0 6px 16px rgba(0,0,0,.5), 0 0 14px rgba(255,213,90,.5); }
+.bubble::after { content: ""; position: absolute; top: 100%; right: 50%; margin-right: -7px; border: 7px solid transparent; border-top-color: #ffd54a; }
+.bubble.txt { font-size: 13px; color: #5b2b00; }
+/* بنر «نوبت شماست» — پایین صفحه */
+#turnBanner { position: fixed; top: auto; bottom: clamp(230px,32dvh,285px); right: 50%; transform: translateX(50%); z-index: 70; pointer-events: none; }
+#turnBanner span { display: inline-block; font-size: 15px; font-weight: 900; color: #fff; background: linear-gradient(180deg,#0e9b8f,#065a52); border: 2px solid #ffd54a; border-radius: 14px; padding: 7px 18px; box-shadow: 0 0 24px rgba(255,213,90,.7), 0 0 50px rgba(20,200,180,.4); animation: turnPop 4s ease forwards; text-shadow: 0 1px 0 #04403a; }
+@keyframes turnPop { 0% { transform: scale(.4); opacity: 0; } 15% { transform: scale(1.12); opacity: 1; } 25% { transform: scale(1); } 80% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.05) translateY(-14px); } }
+/* بازیکن فعال: بدون دایره و هایلایت (فقط «نوبت شماست» پایین صفحه) */
+/* بازیکن فعال: همان قاب طلایی می‌ماند (هایلایت جدا حذف شده) */
+/* چیپ برد پرنده */
+.chip.fly { animation: chipFly .8s cubic-bezier(.2,.9,.3,1.2); }
+@keyframes chipFly { 0% { transform: scale(.2) translateY(-40px); opacity: 0; } 60% { transform: scale(1.4); opacity: 1; } 100% { transform: scale(1); } }
+/* ستاره‌باران و روبان برد/باخت */
+#winFx { position: fixed; inset: 0; z-index: 80; pointer-events: none; overflow: hidden; }
+#winFx span { position: absolute; top: -8%; animation: starFall linear forwards; }
+@keyframes starFall { to { transform: translateY(120vh) rotate(540deg); } }
+#winFx i { position: absolute; top: -6%; width: 10px; height: 26px; border-radius: 3px; animation: starFall linear forwards; }
+#winFx .fstar { position: absolute; top: -8%; background: linear-gradient(135deg,#fff6d8,#ffc93c 60%,#ff9d2e); clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); filter: drop-shadow(0 0 6px rgba(255,200,60,.9)); animation: starFall linear forwards, twinkle ease-in-out infinite; }
+#winFx .fcoin { position: absolute; top: -6%; border-radius: 50%; background: radial-gradient(circle at 35% 35%,#fff6d8,#ffc93c 55%,#a86a00); box-shadow: inset 0 0 0 2px rgba(255,255,255,.55), 0 0 10px rgba(255,200,60,.8); animation: starFall linear forwards, twinkle ease-in-out infinite; }
+#winFx .fspark { position: absolute; top: -6%; background: linear-gradient(135deg,#ffffff,#ffd54a); clip-path: polygon(50% 0%,100% 50%,50% 100%,0% 50%); filter: drop-shadow(0 0 5px #fff); animation: starFall linear forwards, twinkle ease-in-out infinite; }
+@keyframes twinkle { 50% { opacity: .3; } }
+.dlg.end { border-width: 3px; box-shadow: 0 0 60px rgba(255,213,90,.55), 0 20px 60px rgba(0,0,0,.7); animation: endPop .45s cubic-bezier(.2,1.4,.4,1); }
+@keyframes endPop { from { transform: scale(.6); opacity: 0; } }
+.dlg.end.won { background: linear-gradient(180deg,#3d2b02,#14532d); border-color: #ffd54a; }
+.dlg.end.lost { background: linear-gradient(180deg,#3d0a14,#1c0a2e); border-color: #ff6b7a; box-shadow: 0 0 60px rgba(255,107,122,.4), 0 20px 60px rgba(0,0,0,.7); }
+#endCrown.won-anim, #endCrown.lost-anim { display: inline-block; animation: endTube 3.4s infinite; }
+#endCrown.won-anim { --gl2: #ffb14e; --gl3: #ff7a1a; }
+#endCrown.lost-anim { --gl2: #ff8b99; --gl3: #d21f3c; }
+/* نئون مهتابی لوگوی برد/باخت: پرنور، خاموشی، چشمک، کم‌نور، برگشت */
+@keyframes endTube {
+  0%, 6% { opacity: 1; filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 18px var(--gl2)) drop-shadow(0 0 44px var(--gl3)); }
+  7% { opacity: .12; filter: none; }
+  8% { opacity: .9; filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 18px var(--gl2)) drop-shadow(0 0 44px var(--gl3)); }
+  9% { opacity: .3; filter: drop-shadow(0 0 5px var(--gl2)); }
+  10%, 38% { opacity: 1; filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 18px var(--gl2)) drop-shadow(0 0 44px var(--gl3)); }
+  39%, 46% { opacity: .35; filter: drop-shadow(0 0 5px var(--gl2)); }
+  47% { opacity: 1; filter: drop-shadow(0 0 8px #fff) drop-shadow(0 0 26px var(--gl2)) drop-shadow(0 0 60px var(--gl3)); }
+  48% { opacity: .1; filter: none; }
+  49% { opacity: .6; filter: drop-shadow(0 0 5px var(--gl2)); }
+  50%, 100% { opacity: 1; filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 18px var(--gl2)) drop-shadow(0 0 44px var(--gl3)); }
+}
+/* کادر اعلام حکم */
+.announce-card { border-width: 3px; background: linear-gradient(180deg,#0e9b8f,#043b36); position: relative; overflow: hidden; }
+.announce-card::before { content: ""; position: absolute; inset: -40%; background: conic-gradient(transparent 0 70%, rgba(255,213,90,.5) 85%, transparent 100%); animation: spin 2.4s linear infinite; }
+.announce-card span { position: relative; }
+.trump-marquee span { animation: trumpGlow 1.6s ease-in-out infinite; }
+@keyframes trumpGlow { 50% { text-shadow: 0 0 18px #ffd54a, 0 2px 0 #04403a; } }
+/* فوتر جملات */
+#footPhrases { margin: 2px 14px 6px; text-align: center; font-size: 12.5px; color: #ffe9ad; background: rgba(0,0,0,.45); border: 1px solid rgba(255,213,106,.5); border-radius: 12px; padding: 6px 10px; min-height: 30px; backdrop-filter: blur(6px); }
+#footTxt { display: inline-block; animation: fadeSlide 1s ease; }
+@keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } }
+/* مچ‌میکینگ گرافیکی */
+.find-card { box-shadow: 0 0 50px rgba(255,180,60,.28), 0 20px 50px rgba(0,0,0,.6); }
+#findAvatars { min-height: 76px; }
+.find-seat { display: flex; flex-direction: column; align-items: center; gap: 2px; animation: pop .35s; }
+.find-seat img { width: 52px; height: 52px; border-radius: 50%; border: 3px solid #37c26a; object-fit: cover; box-shadow: 0 0 14px rgba(55,198,106,.7); background: #123; }
+.find-seat.empty img { border-color: rgba(255,255,255,.25); box-shadow: none; filter: grayscale(1) brightness(.6); animation: slotPulse 1.4s infinite; }
+@keyframes slotPulse { 50% { opacity: .5; } }
+.find-seat small { font-size: 10px; color: #ffe9ad; max-width: 70px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* دیلی کوچک‌تر و ریسپانسیو */
+#dailyGrid .dback::before { font-size: 20px; }
+#dailyGrid .dface .corner .r { font-size: 14px; } #dailyGrid .dface .corner .s { font-size: 11px; }
+#dailyGrid .dface .face-l { font-size: 30px; } #dailyGrid .dface .face-s { font-size: 20px; }
+#dailyGrid .dface .dbadge { font-size: 9px; }
+.daily-chest { font-size: 40px; }
+@media (max-width: 400px){
+  #dailyGrid { max-width: 250px; gap: 5px; }
+  #dailyGrid .dface .corner .r { font-size: 12px; } #dailyGrid .dface .corner .s { font-size: 10px; }
+  #dailyGrid .dface .face-l { font-size: 24px; } #dailyGrid .dface .face-s { font-size: 16px; }
+  #dailyGrid .dback::before { font-size: 16px; }
+  .daily-chest { font-size: 32px; }
+  #dailySheet .muted { font-size: 12px; }
+}
+@media (max-height: 720px){
+  .daily-chest { font-size: 30px; }
+  #dailyGrid { max-width: 230px; }
+  #dailySheet .dlg { padding: 10px; }
+}
+/* دکمه فانتزی جایزه روزانه */
+#dailyBtn { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; width: calc(100% - 24px); margin: 10px 12px 0; padding: 12px; font-size: 17px; font-weight: 900; font-family: inherit; color: #5b3a00; background: linear-gradient(120deg,#fff3c4,#ffc93c,#ff8a3c,#ffd54a,#fff3c4); background-size: 240% 240%; border: none; border-radius: 16px; cursor: pointer; box-shadow: 0 0 22px rgba(255,201,60,.65), 0 4px 0 #a86a00; animation: dailyFlow 5s ease-in-out infinite, dailyGlow 1.8s ease-in-out infinite; }
+@keyframes dailyFlow { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+#dailyBtn:active { transform: translateY(2px); box-shadow: 0 0 14px rgba(255,201,60,.5), 0 2px 0 #a86a00; }
+#dailyBtn .chest { position: relative; width: 48px; height: 42px; flex-shrink: 0; animation: chestIdle 2.4s ease-in-out infinite; }
+@keyframes chestIdle { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-3px) rotate(2deg); } }
+#dailyBtn.open .chest { animation: none; }
+#dailyBtn .chest .cbase { position: absolute; bottom: 0; left: 3px; right: 3px; height: 24px; border-radius: 3px 3px 8px 8px; background: linear-gradient(180deg,#9c6a26,#6b4213 55%,#472a0b); border: 2px solid #ffd54a; box-shadow: 0 3px 6px rgba(0,0,0,.5); overflow: hidden; }
+#dailyBtn .chest .cband { position: absolute; top: 0; bottom: 0; left: 50%; width: 9px; margin-left: -4.5px; background: linear-gradient(180deg,#ffedb5,#c98f1f 70%,#8a5f10); border-left: 1px solid rgba(122,74,6,.6); border-right: 1px solid rgba(122,74,6,.6); }
+#dailyBtn .chest .clid { position: absolute; top: 0; left: 0; right: 0; height: 17px; border-radius: 10px 10px 4px 4px; background: linear-gradient(180deg,#d99a35,#7c4f14); border: 2px solid #ffd54a; box-shadow: 0 2px 5px rgba(0,0,0,.5); overflow: hidden; z-index: 3; transform-origin: 12% 90%; transition: transform .55s cubic-bezier(.3,1.35,.4,1); }
+#dailyBtn.open .chest .clid { transform: rotate(-38deg) translate(-3px,-5px); }
+#dailyBtn .chest .copen { position: absolute; top: 8px; left: 7px; right: 7px; height: 13px; border-radius: 50%; background: radial-gradient(ellipse at center,#fff8d0 0%,#ffc93c 45%,rgba(255,160,20,0) 75%); opacity: 0; transition: opacity .25s .2s; z-index: 2; }
+#dailyBtn.open .chest .copen { opacity: 1; animation: chestGlow .6s ease-in-out infinite; }
+@keyframes chestGlow { 50% { filter: brightness(1.6); } }
+#dailyBtn .chest .clock { position: absolute; top: 11px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 3px; background: linear-gradient(180deg,#ffe9ad,#b57e14); border: 1px solid #7a4a06; box-shadow: 0 0 8px rgba(255,213,74,.9); z-index: 4; transition: transform .3s, opacity .3s; }
+#dailyBtn.open .chest .clock { transform: scale(0) rotate(120deg); opacity: 0; }
+#dailyBtn .chest .ccoin { position: absolute; bottom: 14px; left: 50%; width: 11px; height: 11px; margin-left: -5px; border-radius: 50%; background: radial-gradient(circle at 35% 30%,#fff3c4,#ffc93c 60%,#a86a00); box-shadow: 0 0 6px rgba(255,201,60,.9); opacity: 0; z-index: 1; }
+#dailyBtn.open .chest .ccoin { animation: coinPop .7s ease-out forwards; }
+#dailyBtn.open .chest .c2 { --dx: -15px; animation-delay: .07s; } #dailyBtn.open .chest .c3 { --dx: 15px; animation-delay: .14s; }
+#dailyBtn.open .chest .c1 { --dx: 0px; }
+@keyframes coinPop { 0% { opacity: 1; transform: translate(0,0) scale(.4); } 60% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx),-32px) scale(1); } }
+@keyframes dailyGlow { 50% { box-shadow: 0 0 36px rgba(255,201,60,.95), 0 4px 0 #a86a00; } }
+#dailyBtn .dtxt { display: flex; flex-direction: column; line-height: 1.4; }
+#dailyBtn #dailyTimer { font-size: 12px; font-weight: 800; color: #7a5200; display: none; }
+#dailyBtn .ddot { position: absolute; top: -8px; left: 12px; min-width: 24px; height: 24px; border-radius: 12px; background: #e63946; color: #fff; font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; padding: 0 6px; animation: blink 1s infinite; }
+#dailyBtn.claimed { filter: grayscale(.55) brightness(.88); animation: none; }
+#dailyBtn.claimed .chest { animation: none; }
+#dailyBtn.claimed .ddot { display: none; }
+/* دیلی پاسوری فانتزی */
+#dailyGrid .dflip { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.25,.8,.35,1.15); }
+#dailyGrid .dcard.open .dflip { transform: rotateY(180deg); }
+#dailyGrid .dback, #dailyGrid .dface { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 12px; overflow: hidden; }
+#dailyGrid .dback { border: none; background: repeating-linear-gradient(45deg,#12295c,#12295c 7px,#0d1f47 7px,#0d1f47 14px); box-shadow: 0 6px 16px rgba(0,0,0,.5), inset 0 0 0 3px rgba(255,213,74,.35); display: flex; align-items: center; justify-content: center; }
+#dailyGrid .dback::before { content: "♠♥♦♣"; font-size: 26px; letter-spacing: 2px; background: linear-gradient(90deg,#ff6b81,#ffd54a,#7cf29c,#7cc4ff); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 4px rgba(0,0,0,.6)); }
+#dailyGrid .dback::after { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(255,213,74,.7); border-radius: 8px; pointer-events: none; }
+#dailyGrid .dface { background: linear-gradient(180deg,#ffffff,#ececec); color: #111; transform: rotateY(180deg); border: none; box-shadow: 0 6px 16px rgba(0,0,0,.5); display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; }
+#dailyGrid .dface.red { color: #d21f3c; }
+#dailyGrid .dface .corner { position: absolute; display: flex; flex-direction: column; align-items: center; line-height: 1.05; }
+#dailyGrid .dface .corner.tl { bottom: 4px; right: 5px; } #dailyGrid .dface .corner.br { top: 4px; left: 5px; }
+#dailyGrid .dface .corner .r { font-size: 16px; } #dailyGrid .dface .corner .s { font-size: 12px; }
+#dailyGrid .dface .face-l { font-size: 38px; line-height: 1; } #dailyGrid .dface .face-s { font-size: 24px; line-height: 1; }
+#dailyGrid .dface .dbadge { position: absolute; top: 3px; left: 50%; transform: translateX(-50%); font-size: 10px; font-weight: 900; background: linear-gradient(90deg,#ffb300,#ffe082); color: #5b3a00; padding: 1px 8px; border-radius: 999px; white-space: nowrap; box-shadow: 0 1px 5px rgba(0,0,0,.4); }
+#dailyGrid .dcard.win .dface { box-shadow: 0 0 22px rgba(255,213,90,.95), 0 6px 16px rgba(0,0,0,.5); animation: dailyWin .5s ease-in-out infinite alternate; }
+@keyframes dailyWin { to { box-shadow: 0 0 36px rgba(255,213,90,1), 0 6px 16px rgba(0,0,0,.5); } }
+#dailyPrize { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 200; background: linear-gradient(180deg,#fff6d8,#ffc93c); color: #5b3a00; font-weight: 900; font-size: 17px; padding: 10px 26px; border-radius: 999px; border: 2px solid #fff; box-shadow: 0 0 30px rgba(255,201,60,.9), 0 6px 18px rgba(0,0,0,.5); animation: prizeDrop .45s cubic-bezier(.2,1.6,.4,1); white-space: nowrap; }
+@keyframes prizeDrop { from { transform: translateX(-50%) translateY(-70px) scale(.6); opacity: 0; } }
+.daily-chest { font-size: 52px; animation: chestGlow 1.6s ease-in-out infinite; }
+.daily-chest svg { width: 58px; height: auto; filter: drop-shadow(0 4px 10px rgba(0,0,0,.6)) drop-shadow(0 0 16px rgba(255,201,60,.55)); }
+@keyframes chestGlow { 50% { transform: scale(1.1); filter: drop-shadow(0 0 18px #ffd54a); } }
+/* فروشگاه ترغیبی */
+.hotdeal { position: relative; border: 2px solid #ffd54a !important; box-shadow: 0 0 20px rgba(255,213,90,.55) !important; }
+.hotdeal::before { content: "پیشنهاد داغ 🔥"; position: absolute; top: -12px; right: 8px; font-size: 11px; font-weight: 900; background: linear-gradient(90deg,#ff5a3c,#ff9a3c); padding: 2px 10px; border-radius: 10px; color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.5); animation: blink 1.2s infinite; }
+.bonus-tag { font-size: 11px; color: #9dff6e; font-weight: 800; }
+/* راهنما */
+.gstep { background: rgba(255,255,255,.06); border: 1px solid rgba(255,213,106,.4); border-radius: 12px; padding: 8px 10px; margin: 6px 0; }
+.gstep b { color: #ffd54a; } .gstep p { margin: 4px 0 0; font-size: 13px; line-height: 1.9; }
+/* خطای اینترنت */
+.netdlg { text-align: center; } .neticon { font-size: 56px; animation: blink 1.4s infinite; }
+/* فونت‌ها */
+body.f-shabnam, body.f-shabnam button, body.f-shabnam input { font-family: Shabnam, Vazirmatn, Tahoma, sans-serif !important; }
+body.f-lalezar, body.f-lalezar button, body.f-lalezar input { font-family: Lalezar, Vazirmatn, Tahoma, sans-serif !important; }
+/* اندازه کارت */
+body.cs-small .card { width: 64px !important; height: 90px !important; margin-right: -26px; }
+body.cs-big .card { width: 96px !important; height: 136px !important; margin-right: -28px; }
+body.cs-big .card .big { font-size: 56px !important; }
+/* چیدمان ردیفی (بدون بادبزن) */
+body.fan-row #hand .card { transform: none !important; }
+body.fan-row #hand .card.playable { transform: none !important; box-shadow: 0 10px 18px rgba(0,0,0,.5), 0 0 16px #ffd54a, inset 0 0 0 1.5px #ffd54a !important; filter: brightness(1.06); }
+/* ردیف شلوغ در گوشی باریک: کارت مینی تا ۱۳ کارت در قاب جا شود (فقط حالت ردیفی) */
+#hand.tinycards .card { width: 52px !important; height: 74px !important; border-radius: 8px; }
+#hand.tinycards .card .big { font-size: 24px !important; }
+#hand.tinycards .card .face { font-size: 26px !important; }
+#hand.tinycards .card .corner .r { font-size: 12px !important; }
+#hand.tinycards .card .corner .s { font-size: 10px !important; }
+#hand.tinycards .card .corner.tl { right: 3px; top: 2px; }
+#hand.tinycards .card .corner.br { left: 3px; bottom: 2px; }
+/* حرکت کارت به میز: بدون انیمیشن فرود (درخواست کاربر) */
+/* تایمر حکم مخفی — انتخاب بدون استرس */
+#trumpTimer { display: none; }
+.trump-note { font-size: 12px; color: #ffe9ad; background: rgba(0,0,0,.4); border-radius: 10px; padding: 5px 10px; margin: 6px 0; }
+.suit-grid button:active { transform: translateY(3px) scale(.96); }
+.seg button.on { background: linear-gradient(180deg,#ffd54a,#e08a16); color: #3a2200; font-weight: 900; box-shadow: 0 0 12px rgba(255,213,90,.7); }
+  .lvlmini { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; color: #ffe9ad; }
+  .lvlb { display: inline-block; font-size: 11px; font-weight: 900; color: #3a2200; background: linear-gradient(180deg,#ffe9ad,#ffd54a 55%,#e08a16); border: 1.5px solid #fff3c4; border-radius: 20px; padding: 1px 9px; box-shadow: 0 0 10px rgba(255,213,90,.85), 0 2px 5px rgba(0,0,0,.5); }
+  .ccount { background: rgba(0,0,0,.55); border-radius: 9px; padding: 0 7px; font-size: 10px; }
+  #youLvl { margin-right: 4px; }
+  /* crackfx حذف شد (درخواست کاربر) */
+#profEmail { width: 100%; margin-top: 6px; padding: 9px; border-radius: 10px; border: 1px solid #7c3aed; background: rgba(0,0,0,.4); color: #fff; font-size: 13px; }
+#profName { margin-bottom: 0; }
+/* ===== تم شاد و مدرن (درخواست کاربر) ===== */
+.screen::before { background:
+  radial-gradient(120% 42% at 50% 0%, rgba(255,213,90,.16), transparent 60%),
+  radial-gradient(110% 36% at 50% 100%, rgba(55,224,200,.14), transparent 60%),
+  linear-gradient(180deg, rgba(20,40,80,.28), rgba(10,8,40,.58)); }
+#modeList { gap: 12px; }
+.mode-card { border-radius: 20px; border: 1px solid rgba(255,255,255,.35); }
+.mode-card h3 { text-shadow: 0 2px 8px rgba(0,0,0,.55); }
+.mode-card p { color: #ffe9ad; }
+.mode-card.half h3 { font-size: 20px; }
+.mode-card.half p { margin-bottom: 0; }
+#playOnlineBtn { background: linear-gradient(135deg, rgba(8,190,160,.92), rgba(6,90,125,.92)); box-shadow: 0 10px 24px rgba(20,210,175,.35), inset 0 1px 0 rgba(255,255,255,.4); }
+#playClassicBtn { background: linear-gradient(135deg, rgba(155,85,255,.85), rgba(70,25,140,.88)); box-shadow: 0 10px 24px rgba(150,85,255,.4), inset 0 1px 0 rgba(255,255,255,.4); }
+#rankedBtn { background: linear-gradient(135deg, rgba(255,110,60,.9), rgba(170,25,70,.9)); box-shadow: 0 10px 24px rgba(255,110,60,.4), inset 0 1px 0 rgba(255,255,255,.4); }
+#friendBtn { background: linear-gradient(135deg, rgba(65,135,255,.9), rgba(115,65,225,.9)); box-shadow: 0 10px 24px rgba(90,130,255,.4), inset 0 1px 0 rgba(255,255,255,.4); }
+.marquee { background: linear-gradient(120deg,#15ccbd,#37f2c8,#7c5cff,#ff6ec7,#15ccbd); background-size: 240% 240%; animation: marqueeFlow 8s ease-in-out infinite; border: none; box-shadow: 0 8px 22px rgba(0,0,0,.5), 0 0 26px rgba(20,200,180,.45), inset 0 0 24px rgba(255,255,255,.22); }
+#homeFoot { background: linear-gradient(180deg, rgba(35,18,70,.96), rgba(8,4,22,.96)); box-shadow: 0 -6px 20px rgba(255,213,90,.22); }
+.navbtn { background: linear-gradient(180deg, rgba(255,255,255,.15), rgba(255,255,255,.05)); border-radius: 16px; }
+.navbtn.on { background: linear-gradient(180deg, rgba(255,213,90,.32), rgba(255,213,90,.1)); box-shadow: 0 0 16px rgba(255,213,90,.35), inset 0 1px 0 rgba(255,255,255,.35); }
+#menuHelpBtn { font-weight: 800; padding: 12px; border-radius: 14px; background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.06)); }
+/* آیکون‌های SVG درشت و فانتزی (گرادیان + درخشش) */
+.ic { display: inline-flex; align-items: center; justify-content: center; }
+.ic svg { width: 26px; height: 26px; flex-shrink: 0; }
+.navbtn .ic svg { width: 34px; height: 34px; filter: drop-shadow(0 2px 4px rgba(0,0,0,.5)) drop-shadow(0 0 8px rgba(255,213,90,.45)); }
+.navbtn.on .ic svg { filter: drop-shadow(0 2px 4px rgba(0,0,0,.5)) drop-shadow(0 0 14px rgba(255,213,90,.95)); }
+.navbtn { padding: 8px 0 6px; }
+.navbtn small { margin-top: 2px; }
+#tableTop #muteBtn.muted, #tableTop #musicBtn.muted { opacity: .5; filter: grayscale(.8); }
+.seg button.on { box-shadow: 0 0 14px rgba(255,213,90,.8), 0 3px 0 #7a4a06; }
+.prof-chip, .coin-chip, .trophy-chip { border: 1px solid rgba(255,255,255,.22); }
+#setBtn { border-radius: 14px; background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(0,0,0,.45)); box-shadow: 0 4px 12px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.3); }
+</style>
+<style id="hakemshoTable">
+/* ===== چیدمان حاکم‌شو: قاب پرتره، پلاک بنفش-طلایی، تایمر نوبت ===== */
+/* نوار بالای میز — دک طلایی/سرمه‌ای (TopUiDeck) */
+#tableTop { background: linear-gradient(180deg, rgba(30,14,50,.96), rgba(8,6,20,.94)); border: 1px solid #c96a2e; border-bottom: 3px solid #ffd54a; border-radius: 14px; margin: 6px 8px 0; padding: 6px 10px; box-shadow: 0 0 16px rgba(201,106,46,.45), inset 0 1px 0 rgba(255,255,255,.18); }
+/* صندلی‌ها — قاب پرتره منبت (TableFrame) */
+#seatTop.seat, #seatLeft.seat, #seatRight.seat { background: linear-gradient(180deg, rgba(26,15,48,.94), rgba(10,8,24,.94)); border: 2px solid #c96a2e; outline: 1px solid rgba(255,213,90,.6); outline-offset: -6px; border-radius: 16px; padding: 10px 12px 12px; box-shadow: 0 8px 20px rgba(0,0,0,.6), 0 0 18px rgba(201,106,46,.35), inset 0 1px 0 rgba(255,255,255,.2); min-width: 108px; }
+#seatTop.seat::before, #seatLeft.seat::before, #seatRight.seat::before { content: ""; position: absolute; inset: 3px; border: 1px solid rgba(255,213,90,.35); border-radius: 12px; pointer-events: none; }
+/* آواتار — پرتره قاب‌دار مربعی */
+.seat .avring img { border-radius: 14px !important; border: 2px solid #ffd54a !important; box-shadow: 0 0 0 2px #7a4a06, 0 0 16px rgba(255,213,74,.55), 0 5px 12px rgba(0,0,0,.6) !important; }
+.seat.active .avring img { transform: scale(1.07); }
+/* صندلی فعال — هاله طلایی ضربان‌دار + تایمر */
+.seat.active { border-color: #ffd54a; animation: seatGlow 1.6s ease-in-out infinite; }
+@keyframes seatGlow { 50% { box-shadow: 0 8px 20px rgba(0,0,0,.6), 0 0 34px rgba(255,213,74,.9), inset 0 1px 0 rgba(255,255,255,.2); } }
+/* کارت‌های پشت‌رو — از پشت قاب بیرون می‌زنند */
+.seat .avring, .seat .plate { position: relative; z-index: 2; }
+.seat .cardstack { position: relative; z-index: 1; margin-top: -10px; padding-top: 12px; }
+/* نوار تایمر نوبت (TimeFrame) */
+.tmbar { height: 6px; background: rgba(0,0,0,.65); border: 1px solid rgba(255,213,90,.55); border-radius: 4px; overflow: hidden; margin-top: 7px; opacity: 0; transition: opacity .3s; }
+.tmbar.me { max-width: 220px; margin-right: auto; margin-left: auto; }
+.seat.active .tmbar { opacity: 1; }
+.tmbar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg,#37c26a,#ffd54a,#ff8b99); }
+.tmbar.shimmer { opacity: 1; }
+.tmbar.shimmer i { animation: blink 1.1s infinite; background: linear-gradient(90deg,#ffd54a,#fff3c4,#ffd54a); }
+/* حذف قاب مربعی دور آواتارها — فقط حلقه دایره‌ای */
+#seatTop.seat, #seatLeft.seat, #seatRight.seat { background: none !important; border: none !important; outline: none !important; box-shadow: none !important; padding: 0 !important; min-width: 0 !important; }
+#seatTop.seat::before, #seatLeft.seat::before, #seatRight.seat::before { display: none !important; }
+.seat.active { animation: none !important; }
+.seat.active .avring img { box-shadow: 0 0 0 2px #ffd54a, 0 0 26px rgba(255,213,74,.95), 0 6px 14px rgba(0,0,0,.65) !important; }
+/* حلقه تایمر دقیقاً دور دایره عکس */
+.avring { position: relative; }
+.timering { position: absolute; top: -9px; left: -9px; width: calc(100% + 18px); height: calc(100% + 18px); transform: rotate(-90deg); pointer-events: none; overflow: visible; z-index: 3; }
+.timering circle { fill: none; stroke-width: 8; }
+.tr-bg { stroke: rgba(0,0,0,.55); }
+.tr-fg { stroke: #ffd54a; stroke-linecap: round; stroke-dasharray: 289; stroke-dashoffset: 289; filter: drop-shadow(0 0 4px rgba(255,213,90,.9)); }
+.avring.turning .timering { animation: ringPulse 1.1s ease-in-out infinite; }
+@keyframes ringPulse { 50% { opacity: .65; } }
+.tmbar { display: none !important; }
+/* تاج مسی حاکم */
+.crownTag svg { width: 44px; height: 29px; overflow: visible; }
+/* تابلوی امتیاز — پلاک بنفش-طلایی (ScoreBoard) */
+#scoreBoard { background: radial-gradient(circle at 15% 50%, rgba(168,85,247,.28), transparent 45%), radial-gradient(circle at 85% 50%, rgba(255,90,90,.14), transparent 45%), repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 8px, transparent 8px 16px), linear-gradient(135deg,#221038 0%,#0a0618 50%,#2a0f22 100%) !important; border: 2px solid #ffd54a !important; outline: 2px solid rgba(168,85,247,.85) !important; box-shadow: 0 0 26px rgba(168,85,247,.65), 0 0 14px rgba(255,213,74,.5), 0 6px 18px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.35) !important; }
+/* دیالوگ حکم — قاب منبت با سربرگ پوستی */
+.dlg.trumpframe { border: 3px solid #c96a2e; outline: 1px solid rgba(255,213,90,.6); outline-offset: -7px; background: linear-gradient(180deg,#f3e2b8 0,#e8cf9c 96px, rgba(26,14,46,.97) 96px, rgba(10,6,24,.97) 100%); }
+.dlg.trumpframe .trump-marquee { background: none; box-shadow: none; margin-top: 2px; }
+.dlg.trumpframe .trump-marquee span { color: #5b3a00; text-shadow: 0 1px 0 rgba(255,255,255,.6); }
+/* کارت پخش‌شونده هنگام پخش اولیه */
+.dealcard { position: fixed; z-index: 95; width: 18px; height: 26px; border-radius: 12px; margin: 0 !important; pointer-events: none; box-shadow: 0 0 0 1px rgba(255,213,90,.5), 0 10px 22px rgba(0,0,0,.55); } /* طرح و رنگ پشت از .cb + کلاس لیگ می‌آید */
+.dealcard::after { font-size: 32px; } /* پشت‌رو هم‌اندازه کارت واقعی: نشان وسط درشت */
+@media (max-width: 400px) { #seatTop.seat, #seatLeft.seat, #seatRight.seat { min-width: 92px; padding: 8px 9px 10px; } }
+</style>
+<style id="hokmPhoto">
+/* نمد قهوه‌ای تیره با نقش محو (مدل عکس) */
+#felt { background: #241408 url(src/img/felt-hakemsho.jpg) center/cover !important; }
+#felt::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 12%, rgba(255,205,130,.06) 0 10px, transparent 11px),
+    radial-gradient(circle at 62% 37%, rgba(255,205,130,.06) 0 10px, transparent 11px),
+    radial-gradient(circle at 37% 62%, rgba(255,205,130,.06) 0 10px, transparent 11px),
+    radial-gradient(circle at 87% 87%, rgba(255,205,130,.06) 0 10px, transparent 11px),
+    radial-gradient(120% 90% at 50% 40%, rgba(112,62,22,.34), transparent 62%),
+    linear-gradient(180deg, rgba(46,25,11,.80), rgba(18,9,3,.88));
+  background-size: 96px 96px, 96px 96px, 96px 96px, 96px 96px, cover, cover; }
+/* فنّ کارت‌ها پشت تابلو */
+#topFan { position: absolute; top: -6px; right: 50%; transform: translateX(50%); z-index: 5; width: 150px; height: 44px; pointer-events: none; }
+#topFan i { position: absolute; bottom: 0; right: 50%; width: 26px; height: 38px; margin-right: -13px; border-radius: 4px;
+  background: linear-gradient(160deg,#1c2a52,#0d1428 70%); border: 1px solid #c96a2e;
+  box-shadow: 0 0 0 1px rgba(255,213,90,.5); transform-origin: 50% 120%; }
+#topFan i:nth-child(1){transform:rotate(-30deg)} #topFan i:nth-child(2){transform:rotate(-20deg)}
+#topFan i:nth-child(3){transform:rotate(-10deg)} #topFan i:nth-child(4){transform:rotate(0deg)}
+#topFan i:nth-child(5){transform:rotate(10deg)} #topFan i:nth-child(6){transform:rotate(20deg)}
+#topFan i:nth-child(7){transform:rotate(30deg)}
+/* روبان مسی اسم بازیکن (مدل عکس) */
+.plate .pname { position: relative; background: linear-gradient(180deg,#e8a04c,#b06a1e 55%,#8a4f12) !important;
+  color: #fff8ea !important; border: none !important; border-radius: 6px !important; padding: 3px 18px !important;
+  box-shadow: 0 3px 8px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.45) !important;
+  text-shadow: 0 1px 2px #4a2a06 !important; }
+.plate .pname::before, .plate .pname::after { content: ""; position: absolute; top: 50%; transform: translateY(-50%);
+  border: 8px solid transparent; }
+.plate .pname::before { right: -14px; border-right-color: #6e3c0c; }
+.plate .pname::after { left: -14px; border-left-color: #6e3c0c; }
+/* حباب چت تیره با متن طلایی (مدل عکس) */
+.bubble { background: linear-gradient(180deg,#2e1c10,#120b06) !important; color: #ffd54a !important;
+  border: 2px solid #c96a2e !important; box-shadow: 0 6px 16px rgba(0,0,0,.6), 0 0 12px rgba(201,106,46,.4) !important; }
+.bubble::after { border-top-color: #c96a2e !important; }
+/* تابلو امتیاز قهوه‌ای-مشکی */
+#scoreBoard { background: radial-gradient(circle at 15% 50%, rgba(201,106,46,.22), transparent 45%),
+  repeating-linear-gradient(45deg, rgba(255,255,255,.02) 0 8px, transparent 8px 16px),
+  linear-gradient(135deg,#2a1608 0%,#0d0603 50%,#241105 100%) !important; }
+@media (max-width: 400px){ #topFan { width: 120px; } }
+</style>
+<style id="photoFinal">
+/* ===== تکمیل مدل عکس + آس‌کشی حاکم + اعلام شفاف حکم + کارت روزانه ===== */
+/* آواتار دایره‌ای با حلقه برنزی-طلایی (مدل عکس) */
+.seat .avring img { border-radius: 50% !important; width: 84px; height: 84px; border: 3px solid #8a5a1e !important; box-shadow: 0 0 0 2px #ffd54a, 0 0 20px rgba(255,213,74,.55), 0 6px 14px rgba(0,0,0,.65) !important; }
+#seatBottom .avring.me img { width: 92px; height: 92px; }
+/* مدال سطح برنزی */
+.plate .lvlb, .plate .lvlon { background: linear-gradient(180deg,#f0b25e,#8a4f12) !important; color: #2a1600 !important; border: 2px solid #ffe9a8 !important; text-shadow: 0 1px 0 rgba(255,255,255,.5) !important; box-shadow: 0 0 10px rgba(240,178,94,.7), 0 2px 4px rgba(0,0,0,.5) !important; }
+/* کارت‌های وسط بزرگ‌تر (مدل عکس) */
+#centerZone .pcard { width: 80px; height: 112px; }
+/* اعلام حکم — شیشه‌ای شفاف */
+.announce-card { background: rgba(14,8,3,.55) !important; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border: 2px solid #ffd54a !important; box-shadow: 0 0 34px rgba(255,213,74,.45), 0 8px 24px rgba(0,0,0,.5) !important; }
+.announce-card span { color: #ffe9a8; text-shadow: 0 2px 8px #000; }
+/* جایزه روزانه — دکمه ضربدر و کارت‌های طلایی */
+.daily-dlg { position: relative; }
+.dx { position: absolute; top: 8px; left: 8px; width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(180deg,#ff8b99,#b3122e); color: #fff; font-weight: 900; font-size: 15px; border: 2px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,.5); z-index: 5; cursor: pointer; line-height: 1; padding: 0; }
+#dailyGrid .dback { background: radial-gradient(circle at 50% 28%, #a06a2c, #3a2200 72%) !important; }
+#dailyGrid .dback::before { content: "♛" !important; font-size: 30px !important; background: none !important; color: #ffd54a !important; -webkit-text-fill-color: #ffd54a; letter-spacing: 0 !important; filter: drop-shadow(0 2px 4px rgba(0,0,0,.7)) !important; }
+#dailyGrid .dface { background: linear-gradient(180deg,#fff9e8,#f0d48a) !important; border: 2px solid #b06a1e !important; }
+/* مراسم آس‌کشی حاکم */
+.ace-wrap { background: linear-gradient(180deg, rgba(58,30,10,.97), rgba(16,8,3,.97)); border: 2px solid #ffd54a; outline: 1px solid rgba(255,213,90,.6); outline-offset: -6px; border-radius: 18px; padding: 14px 12px; max-width: 400px; width: calc(100% - 40px); margin: 0 auto; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.7), 0 0 34px rgba(255,190,70,.55); animation: pop .3s; position: relative; overflow: hidden; }
+.ace-wrap::after { content: ""; position: absolute; top: 0; bottom: 0; width: 70px; background: linear-gradient(100deg, transparent, rgba(255,213,74,.4), transparent); right: -90px; animation: aceShine 2.2s ease-in-out infinite; pointer-events: none; }
+@keyframes aceShine { 0% { right: 110%; } 60%, 100% { right: -30%; } }
+.ace-row { display: flex; gap: 8px; justify-content: center; margin: 10px 0; }
+.aceslot { background: rgba(0,0,0,.45); border: 2px solid #c96a2e; border-radius: 12px; padding: 6px 4px; min-width: 68px; text-align: center; transition: box-shadow .3s, border-color .3s; }
+.aceslot b { font-size: 12px; color: #ffe9a8; display: block; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 76px; }
+.acecard { min-height: 88px; display: flex; align-items: center; justify-content: center; }
+.acecard .cb.aceback { width: 60px; height: 84px; border-radius: 8px; margin: 0; border-width: 2px; }
+.acecard .cb.aceback::after { font-size: 34px; }
+.acecard .pcard { width: 60px; height: 84px; border-radius: 8px; }
+.acecard .pcard .corner .r { font-size: 13px; } .acecard .pcard .corner .s { font-size: 10px; }
+.acecard .pcard .big { font-size: 24px; } .acecard .pcard .face { font-size: 26px; }
+.aceslot.win { border-color: #ffd54a; box-shadow: 0 0 22px rgba(255,213,74,.9); animation: winPulse 1s ease-in-out infinite; }
+@keyframes winPulse { 50% { box-shadow: 0 0 36px rgba(255,213,74,1); transform: scale(1.05); } }
+.aceface { animation: aceFlip .3s ease; }
+@keyframes aceFlip { from { transform: rotateY(90deg) scale(.7); opacity: 0; } }
+#aceMsg { font-size: 12px; }
+.ace-sub { text-align: center; font-size: 13px; font-weight: 800; color: #ffe9a8; text-shadow: 0 2px 4px #000; margin: 6px 0 0; }
+.aceslot.win b { color: #ffd54a; }
+@media (max-width: 400px){ .seat .avring img { width: 56px; height: 56px; } #seatBottom .avring.me img { width: 64px; height: 64px; } #centerZone .pcard { width: 68px; height: 96px; } }
+@media (max-height: 520px){ .seat .avring img { width: 52px; height: 52px; } #seatBottom .avring.me img { width: 56px; height: 56px; } #centerZone .pcard { width: 52px; height: 74px; } }
+/* تیترهای ثابت مسی (مدل عکس) — بدون پس‌زمینه متحرک */
+.marquee:not(.trump-marquee) { background: linear-gradient(180deg,#40260e,#1c0f06) !important; border: 2px solid #c96a2e !important; box-shadow: inset 0 0 0 1px rgba(255,213,90,.5), 0 6px 18px rgba(0,0,0,.5) !important; animation: none !important; }
+.marquee:not(.trump-marquee) span { color: #ffe9a8 !important; text-shadow: 0 2px 4px #000 !important; animation: none !important; }
+/* ===== صفحه اصلی مدل سلطان حکم ===== */
+#menu.home { background: radial-gradient(110% 42% at 50% -4%, rgba(56,189,248,.20), transparent 62%), radial-gradient(80% 36% at 88% 24%, rgba(167,139,250,.16), transparent 65%), radial-gradient(90% 46% at 6% 90%, rgba(45,212,191,.13), transparent 62%), repeating-linear-gradient(45deg, rgba(255,255,255,.014) 0 10px, transparent 10px 20px), linear-gradient(180deg,#0b1531 0%,#0d2344 48%,#070f1f 100%) !important; display: flex; flex-direction: column; gap: 10px; padding: 10px 12px 14px; }
+#menu.home::before { background: linear-gradient(180deg, rgba(5,11,26,.08), rgba(5,11,26,.55)); }
+#dailyBtn.giftbox { background: none !important; border: none !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; width: auto !important; margin: 0 !important; flex-shrink: 0; }
+#friendBtn.hb-private { background: linear-gradient(180deg,#38bdf8,#1d4fd7) !important; border-color: rgba(200,235,255,.55) !important; color: #fff !important; box-shadow: inset 0 0 0 1px rgba(0,0,0,.3), inset 0 2px 0 rgba(255,255,255,.25), 0 5px 14px rgba(0,0,0,.5), 0 0 18px rgba(56,150,248,.40) !important; }
+#homeTop { display: flex; align-items: center; gap: 8px; }
+.hprofile { position: relative; display: flex; align-items: center; gap: 7px; cursor: pointer; min-width: 0; flex: 1 1 auto; }
+.hprofile img { width: 60px; height: 60px; border-radius: 12px; border: 3px solid #e8b64c; box-shadow: 0 0 12px rgba(232,182,76,.6), 0 4px 8px rgba(0,0,0,.5); object-fit: cover; background: #222; flex-shrink: 0; }
+.hname { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0; flex: 1 1 auto; }
+.hname b { color: #ffe9a8; font-size: 15px; text-shadow: 0 2px 3px #000; }
+.hnamerow { display: flex; align-items: center; gap: 6px; max-width: 100%; min-width: 0; }
+.hnamerow #myNameTop { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lvlpill { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 900; border-radius: 999px; padding: 1px 9px; white-space: nowrap; flex-shrink: 0; border: 1px solid rgba(255,255,255,.75); box-shadow: 0 0 9px var(--lgc,#c98f5e); background: linear-gradient(180deg,var(--lg1,#e0aa6e),var(--lg2,#8a5a2e)); color: var(--lgt,#fff); text-shadow: 0 1px 2px rgba(0,0,0,.45); }
+.lvlpill b { color: inherit; font-size: 10px; text-shadow: inherit; }
+.lvlpill.lg0 { --lgc:#c98f5e; --lg1:#e0aa6e; --lg2:#8a5a2e; --lgt:#fff8ec; }
+.lvlpill.lg1 { --lgc:#f08a4b; --lg1:#ffc49a; --lg2:#b35a1e; --lgt:#2a1400; text-shadow: 0 1px 0 rgba(255,255,255,.4); }
+.lvlpill.lg2 { --lgc:#d7e3f4; --lg1:#ffffff; --lg2:#8fa8c4; --lgt:#1c2a3a; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+.lvlpill.lg3 { --lgc:#ffd54a; --lg1:#fff3c4; --lg2:#d99a16; --lgt:#3a2200; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+.lvlpill.lg4 { --lgc:#7ef9e3; --lg1:#dcfffa; --lg2:#1e9e8f; --lgt:#06322d; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+.lvlpill.lg5 { --lgc:#c084fc; --lg1:#e9d5ff; --lg2:#6d28d9; --lgt:#fff; }
+.lvlpill.lg6 { --lgc:#ff5a7a; --lg1:#ffc2cf; --lg2:#c81e3a; --lgt:#fff; }
+.hakemtag { color: #ffb3ab; font-size: 11px; }
+.hname .lvlbar { width: 104px; height: 10px; background: rgba(0,0,0,.6); border: 1px solid #e8b64c; border-radius: 6px; overflow: hidden; margin-top: 2px; }
+.hname .lvlbar div { height: 100%; background: linear-gradient(90deg,#ffb300,#ffe082); }
+.vipshield { margin-right: auto; background: linear-gradient(180deg,#3a3f52,#14161f); border: 2px solid #e8b64c; border-radius: 12px 12px 12px 4px; color: #ffe9a8; padding: 4px 10px; display: flex; flex-direction: column; align-items: center; box-shadow: 0 0 10px rgba(232,182,76,.4); cursor: pointer; }
+.vipshield .lgicon { font-size: 24px; line-height: 1; filter: drop-shadow(0 2px 4px rgba(0,0,0,.6)); }
+.viplbar { width: 66px; height: 6px; background: rgba(0,0,0,.6); border: 1px solid rgba(232,182,76,.6); border-radius: 4px; overflow: hidden; margin-top: 3px; }
+.viplbar div { height: 100%; background: linear-gradient(90deg,#ffb300,#ffe082); }
+.vipshield small { font-size: 10px; color: #ffd0a8; }
+.vipshield small b { color: #ffe9a8; }
+.hpills { display: flex; flex-direction: column; gap: 6px; }
+.hpill { display: flex; align-items: center; gap: 6px; background: linear-gradient(180deg,#4a1013,#260607); border: 2px solid #e8b64c; border-radius: 999px; padding: 2px 4px 2px 10px; box-shadow: 0 3px 8px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.15); }
+.hpill img { width: 24px; height: 24px; border-radius: 50%; }
+.hpill .gemico { font-size: 20px; width: 24px; text-align: center; }
+.hpill b { color: #fff; font-size: 15px; min-width: 34px; text-align: center; }
+.hpill button { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; background: radial-gradient(circle at 35% 30%,#8fe388,#2e9e44 70%); color: #fff; font-weight: 900; font-size: 16px; line-height: 1; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,.5); padding: 0; }
+/* نگهبان کلی: هیچ‌چیز نباید از کادر افقی بیرون بزند */
+html, body { overflow-x: hidden; max-width: 100%; }
+#menu.home, #mode { overflow-x: hidden; }
+/* ریسپانسیو هدر صفحه اصلی در گوشی‌های باریک */
+@media (max-width: 430px) {
+  #menu.home { padding: 8px 8px 12px; gap: 8px; }
+  #homeTop { gap: 6px; flex-wrap: nowrap; }
+  .hprofile { gap: 5px; min-width: 0; flex: 1 1 auto; }
+  .hprofile img { width: 44px; height: 44px; }
+  .hname { min-width: 0; flex: 1 1 auto; }
+  .hname b { font-size: 13px; }
+  .hnamerow { max-width: 100%; min-width: 0; gap: 2px; flex-direction: column; align-items: flex-start; }
+  .hnamerow #myNameTop { max-width: 100%; width: 100%; }
+  .lvlpill { font-size: 9px; padding: 1px 7px; max-width: 100%; }
+  .hname .lvlbar { width: 100%; max-width: 110px; height: 8px; }
+  .hakemtag { font-size: 10px; }
+  .lvlstar { width: 24px; height: 24px; font-size: 11px; }
+  .vipshield { padding: 3px 6px; flex-shrink: 0; }
+  .vipshield .lgicon { font-size: 19px; }
+  .viplbar { width: 52px; }
+  .vipshield small { font-size: 9px; }
+  .hpills { gap: 4px; flex-shrink: 0; }
+  .hpill { gap: 4px; padding: 1px 2px 1px 6px; }
+  .hpill img { width: 19px; height: 19px; }
+  .hpill .gemico { font-size: 16px; width: 19px; }
+  .hpill b { font-size: 12.5px; min-width: 26px; }
+  .hpill button { width: 21px; height: 21px; font-size: 13px; }
+  .gamelogo { font-size: 36px; }
+  .hbtn { font-size: 18px; height: 50px; max-width: 310px; }
+  .hbtn .hbi { font-size: 25px; }
+  .hbtn .hbp { width: 30px; height: 40px; }
+}
+#homeLogoRow { display: flex; align-items: center; gap: 10px; padding-top: 16px; }
+.giftbox { position: relative; background: none; border: none; display: flex; flex-direction: column; align-items: center; cursor: pointer; padding: 0; }
+.giftbox .suitcase { width: 54px; height: auto; filter: drop-shadow(0 4px 8px rgba(0,0,0,.6)) drop-shadow(0 0 12px rgba(255,201,60,.45)); animation: caseFloat 2.6s ease-in-out infinite; }
+@keyframes caseFloat { 50% { transform: translateY(-4px) rotate(-2deg); } }
+.giftbox .giftrib { background: linear-gradient(180deg,#d21f3c,#7a0c1e); color: #ffe9a8; font-size: 11px; font-weight: 800; padding: 2px 12px; border-radius: 10px; border: 1px solid #ffd54a; margin-top: -6px; box-shadow: 0 0 12px rgba(210,31,60,.55), 0 3px 6px rgba(0,0,0,.5); }
+.giftbox .ddot { position: absolute; top: 2px; left: 6px; min-width: 20px; height: 20px; border-radius: 10px; background: #d21f3c; color: #fff; font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; }
+.giftbox.claimed .ddot { background: #2e9e44; }
+.giftbox #dailyTimer { font-size: 9px; color: #ffd0a8; max-width: 80px; }
+.gamelogo { flex: 1; text-align: center; margin: 0; font-size: 46px; font-weight: 900; line-height: 1.1; position: relative; color: #fff8e2; background: none;
+  text-shadow: 0 0 2px #fff, 0 0 10px #ffe6b0, 0 0 24px #ffab3c, 0 0 55px #ff7a1a, 0 0 95px #ff5f00;
+  animation: neonTube 7s infinite; }
+@keyframes neonTube {
+  0%, 6.5% { opacity: 1; }
+  7% { opacity: .3; } 7.6% { opacity: 1; } 8.4% { opacity: .55; } 9.2%, 37% { opacity: 1; }
+  37.6% { opacity: .45; } 38.4% { opacity: 1; }
+  46% { opacity: 1; } 46.8% { opacity: .2; } 47.6% { opacity: .85; } 48.4%, 100% { opacity: 1; }
+}
+.gamelogo .logocrown { position: absolute; top: -16px; right: 50%; transform: translateX(50%) rotate(-8deg); font-size: 26px; filter: drop-shadow(0 0 9px rgba(255,213,74,.95)) drop-shadow(0 2px 3px #000); animation: crownSway 3.2s ease-in-out infinite; }
+@keyframes crownSway { 50% { transform: translateX(50%) rotate(8deg) translateY(-2px); } }
+/* ===== لوگوی مهتابی خمیده: لوله شیشه‌ای سه‌بعدی توخالی با حباب ===== */
+.gamelogo.moon { color: #fffdf6; text-shadow: none; animation: none; }
+.mtTube { width: min(322px,80vw); height: auto; overflow: visible; display: inline-block; vertical-align: middle; animation: mtFloat 5s ease-in-out infinite; }
+.mtTube text { font-family: Vazirmatn, Lalezar, Tahoma, sans-serif; font-size: 60px; font-weight: 900; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.tb-glowW { stroke: #ff8a2a; stroke-width: 9px; filter: url(#mtBlur6); animation: mtWarm 12s infinite; }
+.tb-glowC { stroke: #6fb4e8; stroke-width: 8px; filter: url(#mtBlur6); animation: mtCool 12s infinite; }
+.tb-glass { stroke: url(#mtSheen); stroke-width: 13px; stroke-opacity: .55; } /* جداره شیشه: گرادیان فیروزه‌ای→طلایی→رز */
+.tb-shade { stroke: rgba(24,36,44,.5); stroke-width: 9px; } /* سایه داخلی پایین — حجم استوانه */
+.tb-body { stroke: #f9b93c; stroke-width: 8px; animation: mtBody 12s infinite; } /* فسفر طلایی */
+.tb-core { stroke: #fff3d6; stroke-width: 2px; animation: mtCoreT 12s infinite; } /* فیلامان داغ وسط لوله توخالی */
+.tb-hi { stroke: #fff; stroke-width: 2.4px; animation: mtHi 12s infinite; } /* حباب/برق شیشه بالای لوله */
+.tb-ped { fill: url(#mtPed); filter: url(#mtBlur6); animation: mtPedP 5s ease-in-out infinite; } /* هاله زیر لوگو */
+.tb-spark { fill: #ffd54a; transform-box: fill-box; transform-origin: center; animation: mtSpark 2.8s ease-in-out infinite; }
+.tb-spark.sp2 { fill: #9ff5e4; animation-delay: .9s; }
+.tb-spark.sp3 { fill: #fff3c4; animation-delay: 1.7s; }
+@keyframes mtFloat { 50% { transform: translateY(-3px); } }
+@keyframes mtPedP { 50% { opacity: .55; } }
+@keyframes mtSpark { 0%,100% { opacity: .15; transform: scale(.5) rotate(0deg); } 50% { opacity: 1; transform: scale(1.15) rotate(20deg); } }
+.gamelogo.moon .logocrown { animation: mtCrown 12s infinite, crownSway 3.2s ease-in-out infinite; }
+@keyframes mtBody {
+  0%,43%,46%,49%,67%,100% { stroke: #f9b93c; }
+  44.5%,47.5%,64% { stroke: #c9b49c; }
+  50% { stroke: #d8e6dc; } /* پس‌تاب فسفری لحظه خاموشی */
+  60.5% { stroke: #ffc65c; }
+  52%,59%,62%,65.5% { stroke: #bcc9d1; } /* مهتابی خاموش: لوله شیری نقره‌ای */
+}
+@keyframes mtCoreT {
+  0%,43%,46%,49%,60.5%,67%,100% { stroke: #fff3d6; }
+  44.5%,47.5%,64% { stroke: #e0d2c2; }
+  50%,52%,59%,62%,65.5% { stroke: #e4edf2; }
+}
+@keyframes mtWarm {
+  0%,43%,46%,49%,67%,100% { opacity: .6; }
+  44.5%,47.5%,64% { opacity: .35; }
+  50% { opacity: .5; }
+  60.5% { opacity: .7; }
+  52%,59%,62%,65.5% { opacity: 0; }
+}
+@keyframes mtCool {
+  0%,43%,44.5%,46%,47.5%,49%,60.5%,64%,67%,100% { opacity: 0; }
+  50% { opacity: .45; }
+  52%,59%,62%,65.5% { opacity: 1; } /* هاله سرد مهتاب */
+}
+@keyframes mtHi {
+  0%,43%,46%,49%,67%,100% { opacity: .55; }
+  44.5%,47.5%,64% { opacity: .3; }
+  50% { opacity: .5; }
+  60.5% { opacity: .7; }
+  52%,59%,62%,65.5% { opacity: .18; } /* برق ملایم روی شیشه خاموش */
+}
+@keyframes mtCrown {
+  0%,43%,46%,49%,60.5%,67%,100% { opacity: 1; filter: drop-shadow(0 0 9px rgba(255,213,74,.95)) drop-shadow(0 2px 3px #000); }
+  44.5%,47.5%,64% { opacity: .6; filter: drop-shadow(0 0 4px rgba(255,213,74,.5)); }
+  50% { opacity: .7; filter: drop-shadow(0 0 6px rgba(255,230,150,.6)); }
+  52%,59%,62%,65.5% { opacity: .45; filter: drop-shadow(0 0 4px rgba(255,213,74,.35)); }
+}
+#homeModes { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.hbtn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 340px; height: 54px; border-radius: 14px; border: 1.5px solid rgba(255,255,255,.22); box-shadow: inset 0 0 0 1px rgba(0,0,0,.35), inset 0 2px 0 rgba(255,255,255,.22), 0 5px 14px rgba(0,0,0,.5); color: #fff; font-size: 20px; font-weight: 900; text-shadow: 0 2px 4px rgba(0,0,0,.55); cursor: pointer; }
+.hbtn .hbi { font-size: 28px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.5)); }
+.hbtn small { font-size: 14px; font-weight: 700; color: rgba(255,255,255,.85); }
+.hb-play { background: linear-gradient(180deg,#12d9b5,#0a7d6e); border-color: rgba(190,255,240,.55); box-shadow: inset 0 0 0 1px rgba(0,0,0,.3), inset 0 2px 0 rgba(255,255,255,.28), 0 5px 14px rgba(0,0,0,.5), 0 0 20px rgba(18,217,181,.38); }
+.hb-dor { background: linear-gradient(180deg,#7e6cf7,#4a3ec2); border-color: rgba(216,210,255,.5); box-shadow: inset 0 0 0 1px rgba(0,0,0,.3), inset 0 2px 0 rgba(255,255,255,.25), 0 5px 14px rgba(0,0,0,.5), 0 0 20px rgba(126,108,247,.40); }
+.hb-private { background: linear-gradient(180deg,#38bdf8,#1d4ed8); border-color: rgba(200,235,255,.5); box-shadow: inset 0 0 0 1px rgba(0,0,0,.3), inset 0 2px 0 rgba(255,255,255,.25), 0 5px 14px rgba(0,0,0,.5), 0 0 20px rgba(56,150,248,.40); }
+#homeSide { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 6px; }
+.hcol { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.hcircle { width: 56px; height: 56px; border-radius: 50%; border: 2px solid rgba(199,210,254,.55); background: radial-gradient(circle at 35% 30%,#5b5bd6,#23235e 75%); font-size: 26px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 14px rgba(124,108,247,.45), 0 4px 8px rgba(0,0,0,.5); cursor: pointer; padding: 0; }
+.hcol span { color: #ffe9a8; font-size: 11px; font-weight: 700; text-shadow: 0 1px 3px #000; }
+.ribbonbtn { background: linear-gradient(180deg,#f6b73c,#b25e09); border: 2px solid rgba(255,236,190,.6); border-radius: 12px; color: #fff; font-weight: 900; font-size: 17px; padding: 8px 18px; cursor: pointer; box-shadow: 0 0 16px rgba(246,183,60,.45), 0 4px 8px rgba(0,0,0,.5); text-shadow: 0 2px 3px rgba(90,40,0,.6); position: relative; }
+.ribbonbtn i { font-style: normal; margin-left: 4px; }
+#homeBottom { display: flex; justify-content: space-around; background: rgba(8,15,30,.78); border: 1.5px solid rgba(148,197,255,.22); border-radius: 18px; padding: 10px 4px; box-shadow: inset 0 2px 8px rgba(0,0,0,.6); backdrop-filter: blur(10px); }
+#homeBottom button { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
+#homeBottom button i { width: 56px; height: 56px; border-radius: 50%; border: 2px solid rgba(125,211,252,.5); background: linear-gradient(180deg,#22345c,#101b31); font-size: 26px; font-style: normal; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 12px rgba(56,189,248,.28), 0 4px 8px rgba(0,0,0,.5); }
+#homeBottom button span { color: #dbeafe; font-size: 11px; font-weight: 700; }
+#quickSheet .dlg { display: flex; flex-direction: column; gap: 8px; }
+#quickSheet .primary { margin-top: 2px; }
+/* پرتره دربار روی دکمه‌های صفحه اصلی + صفحه دوم انتخاب میز */
+.hbtn .hbp { width: 34px; height: 46px; object-fit: cover; border-radius: 8px; border: none; margin-right: auto; box-shadow: 0 2px 6px rgba(0,0,0,.5); }
+.courtreal.courtimg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#menu.home.homemode, #mode.homemode { background: radial-gradient(110% 42% at 50% -4%, rgba(56,189,248,.20), transparent 62%), radial-gradient(80% 36% at 88% 24%, rgba(167,139,250,.16), transparent 65%), radial-gradient(90% 46% at 6% 90%, rgba(45,212,191,.13), transparent 62%), repeating-linear-gradient(45deg, rgba(255,255,255,.014) 0 10px, transparent 10px 20px), linear-gradient(180deg,#0b1531 0%,#0d2344 48%,#070f1f 100%) !important; }
+#mode.homemode { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px 16px; }
+.modetop { display: flex; align-items: center; gap: 10px; }
+.modetop h2 { flex: 1; text-align: center; margin: 0; color: #ffe9a8; font-size: 22px; text-shadow: 0 2px 4px #000; }
+.modetop button { width: 40px; height: 40px; border-radius: 12px; border: 2px solid #e8b64c; background: linear-gradient(180deg,#4a1013,#260607); color: #ffe9a8; font-size: 20px; font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.modelg { background: rgba(0,0,0,.5); border: 1px solid #e8b64c; color: #ffe9a8; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.hmode { display: flex; align-items: center; gap: 12px; border-radius: 16px; border: 2px solid #e8b64c; padding: 8px 12px; cursor: pointer; text-align: right; box-shadow: 0 5px 14px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.15); }
+.hmode img { width: 62px; height: 82px; object-fit: cover; border-radius: 10px; border: none; box-shadow: 0 3px 8px rgba(0,0,0,.6); }
+.hmode .hmt { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.hmode .hmt b { color: #fff; font-size: 19px; text-shadow: 0 2px 4px #000; }
+.hmode .hmt p { margin: 0; color: #ffe9a8; font-size: 12px; }
+.lgbadge { align-self: flex-start; background: linear-gradient(180deg,#ffd54a,#b96a00); color: #2a1600; font-size: 11px; font-weight: 900; padding: 2px 12px; border-radius: 999px; border: 1px solid #fff3c4; }
+.lgbadge.free { background: linear-gradient(180deg,#8fe388,#2e9e44); color: #fff; text-shadow: 0 1px 2px #000; }
+.m-online { background: linear-gradient(135deg,#8c1f2b,#3d0c0f); }
+.m-casual { background: linear-gradient(135deg,#2b3358,#12172e); }
+.m-ranked { background: linear-gradient(135deg,#7a5b12,#3d2c05); }
+.hmode.locked { filter: saturate(.4) brightness(.75); }
+.hmode.locked .lgbadge { background: linear-gradient(180deg,#888,#444); color: #fff; }
+#mode .difflbl { color: #ffe9a8; font-weight: 800; font-size: 14px; margin-top: 2px; }
+#mode .seg { display: flex; gap: 8px; }
+#mode .seg button { flex: 1; padding: 10px 4px; border-radius: 12px; border: 2px solid #e8b64c; background: rgba(0,0,0,.45); color: #ffe9a8; font-weight: 800; font-size: 14px; cursor: pointer; }
+#mode .seg button.on { background: linear-gradient(180deg,#ffd54a,#b96a00); color: #2a1600; }
+#mode .fee-line { text-align: center; }
+#mode .fee-line b { color: #ffe9a8; }
+</style>
+<style id="modernTable">
+/* ===== میز مدرن: سربرگ امتیاز خلاقانه + پس‌زمینه شیک ===== */
+/* مدال‌های کناری قدیمی مخفی — پر و برد هر تیم داخل سربرگ است */
+.sidewin { display: none !important; }
+/* سربرگ: کپسول پر/برد هر تیم + حکم وسط */
+#scoreBoard { padding: 4px 8px !important; border-radius: 20px !important; gap: 0 !important;
+  background: rgba(10,12,30,.85) !important; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(255,213,90,.8) !important; outline: none !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,.55), 0 0 18px rgba(255,213,90,.22) !important; animation: none !important; }
+#scoreBoard::after { display: none !important; }
+#scoreBoard .sb-win { padding: 2px 10px !important; }
+#scoreBoard .sb-mid { flex-direction: column !important; align-items: center; gap: 2px; padding: 2px 8px !important; }
+#scoreBoard .sb-trumplbl { font-size: 9px !important; }
+#scoreBoard .sb-trow b { font-size: 22px !important; }
+.sb-pips i { width: 7px !important; height: 7px !important; }
+.sb-wline { font-size: 9px !important; }
+#sbTrump.tcard { min-width: 30px !important; height: 38px !important; border-radius: 9px !important; }
+#sbTrump.tcard b { font-size: 17px !important; }
+#sbTrump.tcard small { font-size: 8px !important; }
+#sbTarget { margin-top: 0 !important; font-size: 9px !important; padding: 1px 8px !important; }
+/* پس‌زمینه مدرن نمد */
+#felt { background:
+  radial-gradient(110% 52% at 50% 0%, rgba(139,92,246,.32), transparent 62%),
+  radial-gradient(85% 42% at 50% 110%, rgba(34,211,238,.20), transparent 60%),
+  radial-gradient(55% 32% at 8% 12%, rgba(255,110,140,.12), transparent 60%),
+  radial-gradient(55% 32% at 92% 10%, rgba(96,165,250,.14), transparent 60%),
+  linear-gradient(168deg, #241b52 0%, #141233 48%, #090d24 100%) !important;
+  border: 1px solid rgba(255,255,255,.15) !important; outline: 1px solid rgba(255,213,90,.42) !important; outline-offset: -7px !important;
+  border-radius: 28px !important;
+  box-shadow: inset 0 0 90px rgba(0,0,0,.60), 0 0 36px rgba(124,93,250,.32), 0 10px 30px rgba(0,0,0,.5) !important;
+  animation: none !important; }
+#felt::before { background:
+  radial-gradient(62% 34% at 50% 44%, rgba(255,255,255,.08), transparent 65%),
+  repeating-linear-gradient(45deg, rgba(255,255,255,.016) 0 10px, transparent 10px 20px),
+  linear-gradient(180deg, rgba(0,0,0,.28), transparent 32%, transparent 68%, rgba(0,0,0,.48)) !important; }
+/* نوار بالای میز هماهنگ با تم مدرن */
+#tableTop { background: linear-gradient(180deg, rgba(24,18,55,.96), rgba(10,8,26,.94)) !important;
+  border: 1px solid rgba(255,255,255,.13) !important; border-bottom: 2px solid rgba(255,213,90,.55) !important; }
+/* آواتار روی پاسورها — کوچک‌تر تا فقط وسط را بگیرد و عدد گوشه‌ها دیده شود */
+#seatBottom .avring.me img { width: 62px !important; height: 62px !important; }
+@media (max-width: 400px) { #seatBottom .avring.me img { width: 54px !important; height: 54px !important; } }
+@media (max-height: 520px) { #seatBottom .avring.me img { width: 48px !important; height: 48px !important; } }
+</style>
+<script type="text/x-server-plugin">
+/* دستینو — سرور آنلاین حکم (4 نفره، حاکم‌محور). اتاق‌ها موقتی‌اند (در حافظه) و با ری‌استارت سرور پاک می‌شوند. */
+var SUITS = ["S", "H", "D", "C"];
+var BOTN = ["آرزو","سپهر","نیما","تکتم","سارا","امید","هوریه","فهیم","رها","کیان","محی","امیر","نگار","پارسا","dani","saba","Ariya","mahsa","Kourosh","elnaz","بردیا","شایان"];
+var CODEC = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+var TARGET = 7;
+var nextId = 1;
+var CS = {};
+var QS = [];
+var RS = {};
+setTickInterval(1000);
+
+function now() { return Date.now(); }
+function rnd(n) { return (Math.random() * n) | 0; }
+function mkcode() { var s = ""; for (var i = 0; i < 4; i++) s += CODEC.charAt(rnd(CODEC.length)); return s; }
+function sendTo(c, d) { try { c.send(JSON.stringify(d)); } catch (e) {} }
+function num(id) { return parseInt(id.slice(1), 10); }
+function newDeck() {
+  var d = [];
+  for (var s = 0; s < 4; s++) for (var r = 2; r <= 14; r++) d.push(SUITS[s] + r);
+  for (var i = d.length - 1; i > 0; i--) { var j = rnd(i + 1), t = d[i]; d[i] = d[j]; d[j] = t; }
+  return d;
+}
+function trickWinnerIds(P, T) {
+  var led = P[0].id.charAt(0), best = 0;
+  for (var i = 1; i < P.length; i++) {
+    var c = P[i].id, b = P[best].id;
+    var cs = c.charAt(0), bs = b.charAt(0), cr = num(c), br = num(b);
+    if (cs === bs) { if (cr > br) best = i; }
+    else if (cs === T && bs !== T) best = i;
+    else if (cs === led && bs !== T && bs !== led) best = i;
+  }
+  return P[best].seat;
+}
+function validIds(hand, led) {
+  if (!led) return hand.slice();
+  var f = hand.filter(function (id) { return id.charAt(0) === led; });
+  return f.length ? f : hand.slice();
+}
+function lowOf(a) { var m = a[0]; for (var i = 1; i < a.length; i++) if (num(a[i]) < num(m)) m = a[i]; return m; }
+function highOf(a) { var m = a[0]; for (var i = 1; i < a.length; i++) if (num(a[i]) > num(m)) m = a[i]; return m; }
+function aiTrump(hand5) {
+  var best = "S", bv = -1000;
+  for (var s = 0; s < 4; s++) {
+    var su = SUITS[s], cs = hand5.filter(function (c) { return c.charAt(0) === su; });
+    var v = cs.length * 12;
+    for (var i = 0; i < cs.length; i++) { v += Math.max(0, num(cs[i]) - 9) * 2 + (num(cs[i]) === 14 ? 4 : 0); }
+    if (!cs.length) v -= 8;
+    if (v > bv) { bv = v; best = su; }
+  }
+  return best;
+}
+function aiPlay(r, seat) {
+  var hand = r.hands[seat], P = r.played, T = r.trump;
+  var led = P.length ? P[0].id.charAt(0) : null;
+  var V = validIds(hand, led);
+  if (V.length === 1) return V[0];
+  if (!led) {
+    var nonT = hand.filter(function (id) { return id.charAt(0) !== T; });
+    var aces = nonT.filter(function (id) { return num(id) === 14; });
+    if (aces.length) {
+      var lone = aces.filter(function (a) { return nonT.filter(function (c) { return c.charAt(0) === a.charAt(0); }).length === 1; });
+      return highOf(lone.length ? lone : aces);
+    }
+    if (nonT.length) {
+      var by = {}, i, ks;
+      for (i = 0; i < nonT.length; i++) { var s = nonT[i].charAt(0); (by[s] = by[s] || []).push(nonT[i]); }
+      ks = Object.keys(by).sort(function (a, b) { return by[b].length - by[a].length; });
+      var pile = by[ks[0]].slice().sort(function (a, b) { return num(b) - num(a); });
+      if (num(pile[0]) >= 12 && Math.random() < 0.7) return pile[0];
+      return lowOf(pile);
+    }
+    var tr = hand.filter(function (id) { return id.charAt(0) === T; });
+    return lowOf(tr.length ? tr : hand);
+  }
+  var wP = P.length ? trickWinnerIds(P, T) : -1;
+  var pw = (wP >= 0 && (wP % 2) === (seat % 2));
+  var follow = hand.filter(function (id) { return id.charAt(0) === led; });
+  if (follow.length) {
+    if (pw) return lowOf(follow);
+    var cur = P[0].id;
+    for (var k = 1; k < P.length; k++) {
+      var c = P[k].id, cs = c.charAt(0), us = cur.charAt(0);
+      if (cs === us) { if (num(c) > num(cur)) cur = c; }
+      else if (cs === T && us !== T) cur = c;
+      else if (cs === led && us !== led) cur = c;
+    }
+    var hi = (cur.charAt(0) === T) ? [] : follow.filter(function (id) { return num(id) > num(cur); });
+    return lowOf(hi.length ? hi : follow);
+  }
+  if (pw) { var jk = hand.filter(function (id) { return id.charAt(0) !== T; }); var jk2 = jk.filter(function (id) { return num(id) < 12; }); return lowOf(jk2.length ? jk2 : (jk.length ? jk : hand)); }
+  var tr2 = hand.filter(function (id) { return id.charAt(0) === T; });
+  if (tr2.length) {
+    var top = 0, has = false, i2;
+    for (i2 = 0; i2 < P.length; i2++) if (P[i2].id.charAt(0) === T) { has = true; if (num(P[i2].id) > top) top = num(P[i2].id); }
+    var wt = tr2.filter(function (id) { return num(id) > top; });
+    if (wt.length) return lowOf(wt);
+    if (has) { var jd = hand.filter(function (id) { return id.charAt(0) !== T; }); if (jd.length) return lowOf(jd); }
+    return lowOf(tr2);
+  }
+  return lowOf(hand);
+}
+
+function getC(cid) { return CS[cid] || null; }
+function roomOf(c) { return (c && c.room && RS[c.room]) ? RS[c.room] : null; }
+function humanCount(r) {
+  var n = 0;
+  for (var i = 0; i < 4; i++) { var cid = r.seats[i]; if (cid && CS[cid]) n++; }
+  return n;
+}
+function bcast(r, obj, skip) {
+  var s = JSON.stringify(obj);
+  for (var i = 0; i < 4; i++) {
+    var cid = r.seats[i];
+    if (!cid || cid === skip) continue;
+    var c = CS[cid];
+    if (!c) continue;
+    try { c.conn.send(s); } catch (e) {}
+  }
+}
+function countsOf(r) { return [r.hands[0].length, r.hands[1].length, r.hands[2].length, r.hands[3].length]; }
+function lobbyInfo(r) {
+  var pl = [];
+  for (var i = 0; i < 4; i++) {
+    var cid = r.seats[i];
+    if (!cid && !r.bot[i]) { pl.push(null); continue; }
+    if (cid && CS[cid]) pl.push({ name: CS[cid].name, bot: false });
+    else pl.push({ name: r.names[i], bot: true });
+  }
+  return { t: "lobby", code: r.code, players: pl };
+}
+function blog(r, s) {
+  try {
+    r.log.push(Math.round(now() / 1000) % 100000 + ":" + s);
+    if (r.log.length > 24) r.log.shift();
+  } catch (e) {}
+}
+function newRoom(pub) {
+  var r = {
+    rid: "r" + (nextId++), code: mkcode(), pub: !!pub,
+    seats: [null, null, null, null], names: ["", "", "", ""], bot: [false, false, false, false], idle: [0, 0, 0, 0],
+    hands: [[], [], [], []], deck: [], played: [], trump: null,
+    hakem: 0, leader: 0, turn: 0, us: 0, them: 0, log: [],
+    phase: "lobby", pendAt: 0, pendKind: null, deadline: 0, born: now()
+  };
+  RS[r.rid] = r;
+  return r;
+}
+function fillBots(r) {
+  var used = {};
+  for (var i = 0; i < 4; i++) if (r.names[i]) used[r.names[i]] = 1;
+  for (var k = 0; k < 4; k++) {
+    if (r.seats[k]) continue;
+    var nm = BOTN[rnd(BOTN.length)], guard = 0;
+    while (used[nm] && guard++ < 20) nm = BOTN[rnd(BOTN.length)];
+    used[nm] = 1;
+    r.names[k] = nm; r.bot[k] = true;
+  }
+}
+function freeSeat(r) { for (var i = 0; i < 4; i++) if (!r.seats[i]) return i; return -1; }
+function joinRoom(c, r) {
+  var s = freeSeat(r);
+  if (s < 0) return -1;
+  if (c.room) leaveRoom(c, true);
+  c.room = r.rid; c.seat = s;
+  r.seats[s] = c.cid; r.names[s] = c.name; r.bot[s] = false;
+  bcast(r, lobbyInfo(r), null);
+  return s;
+}
+function kickIdle(r, s) {
+  var cid = r.seats[s], c = cid && CS[cid], nm = (c && c.name) || r.names[s] || "بازیکن";
+  r.idle[s] = 0; r.deadline = 0;
+  r.seats[s] = null;
+  botTakeover(r, s);
+  bcast(r, { t: "left", seat: s, name: nm, idle: true }, null);
+  if (c) {
+    try { c.conn.send(JSON.stringify({ t: "kicked", msg: "به دلیل عدم فعالیت طولانی از میز خارج شدی" })); } catch (e) {}
+    c.room = null; c.seat = -1;
+    try { c.conn.close(); } catch (e) {}
+  }
+  blog(r, "kick-idle>s" + s);
+}
+function botTakeover(r, s) {
+  r.bot[s] = true; r.deadline = 0;
+  if (!r.pendKind) {
+    if (r.phase === "trump" && r.hakem === s) { r.pendAt = now() + 800; r.pendKind = "bottrump"; }
+    else if (r.phase === "play" && r.turn === s) { r.pendAt = now() + 800; r.pendKind = "botplay"; }
+  }
+}
+function leaveRoom(c, silent) {
+  var r = roomOf(c);
+  if (!r) { c.room = null; c.seat = -1; return; }
+  var s = c.seat;
+  r.seats[s] = null;
+  if (r.phase !== "lobby") {
+    botTakeover(r, s); // ربات جای بازیکن رفته را می‌گیرد
+    if (!silent) bcast(r, { t: "left", seat: s, name: c.name }, null);
+  }
+  c.room = null; c.seat = -1;
+  if (!silent) { try { c.conn.send(JSON.stringify({ t: "bye" })); } catch (e) {} }
+}
+function dropQueue(cid) {
+  for (var i = QS.length - 1; i >= 0; i--) if (QS[i].cid === cid) QS.splice(i, 1);
+}
+function startHand(r) {
+  r.us = 0; r.them = 0; r.trump = null; r.played = [];
+  r.phase = "trump"; r.pendKind = null; r.pendAt = 0;
+  var deck = newDeck();
+  r.hands = [[], [], [], []];
+  for (var i = 0; i < 5; i++) for (var p = 0; p < 4; p++) r.hands[p].push(deck.pop());
+  r.deck = deck;
+  r.leader = r.hakem; r.turn = r.hakem;
+  for (var s = 0; s < 4; s++) {
+    var cid = r.seats[s];
+    if (cid && CS[cid]) sendTo(CS[cid].conn, { t: "deal5", cards: r.hands[s], hakem: r.hakem, counts: countsOf(r) });
+  }
+  bcast(r, { t: "trumpwait", hakem: r.hakem }, null);
+  if (r.bot[r.hakem]) { r.pendAt = now() + 1500; r.pendKind = "bottrump"; }
+  else r.deadline = now() + 15000;
+}
+function setTrump(r, suit) {
+  if (r.phase !== "trump") return;
+  r.trump = suit; r.phase = "play";
+  for (var j = 0; j < 8; j++) for (var q = 0; q < 4; q++) r.hands[q].push(r.deck.pop());
+  r.deck = [];
+  for (var s = 0; s < 4; s++) {
+    var cid = r.seats[s];
+    if (cid && CS[cid]) sendTo(CS[cid].conn, { t: "hand", cards: r.hands[s] });
+  }
+  bcast(r, { t: "trump", trump: suit, hakem: r.hakem, leader: r.leader }, null);
+  r.pendAt = now() + 1500; r.pendKind = "doturn";
+}
+function doTurn(r) {
+  if (r.phase !== "play") return;
+  if (r.us >= TARGET || r.them >= TARGET || (r.hands[0].length + r.hands[1].length + r.hands[2].length + r.hands[3].length === 0)) { endHand(r); return; }
+  r.played = [];
+  r.turn = r.leader;
+  r.deadline = 0;
+  bcast(r, { t: "turn", turn: r.turn, counts: countsOf(r), us: r.us, them: r.them }, null);
+  if (r.bot[r.turn]) { r.pendAt = now() + 700 + rnd(1400); r.pendKind = "botplay"; blog(r, "pend-botplay>t" + r.turn); }
+  else { r.deadline = now() + 15000; blog(r, "turn>t" + r.turn); }
+}
+function applyPlay(r, seat, id, auto) {
+  var h = r.hands[seat], ix = h.indexOf(id);
+  if (ix < 0) { blog(r, "reject-notinhand s" + seat + "=" + id); return false; }
+  var led = r.played.length ? r.played[0].id.charAt(0) : null;
+  if (led && id.charAt(0) !== led) {
+    for (var i = 0; i < h.length; i++) if (h[i].charAt(0) === led) { blog(r, "reject-follow s" + seat); return false; }
+  }
+  h.splice(ix, 1);
+  r.played.push({ seat: seat, id: id });
+  bcast(r, { t: "played", seat: seat, card: id, counts: countsOf(r), auto: !!auto }, null);
+  if (r.played.length === 4) {
+    var w = trickWinnerIds(r.played, r.trump);
+    r.leader = w;
+    if ((w % 2) === 0) r.us++; else r.them++;
+    r.deadline = 0;
+    bcast(r, { t: "trick", winner: w, us: r.us, them: r.them }, null);
+    r.pendAt = now() + 1700; r.pendKind = "doturn"; blog(r, "trick-w" + w);
+  } else {
+    r.turn = (r.turn + 1) % 4;
+    r.deadline = 0;
+    if (r.bot[r.turn]) { r.pendAt = now() + 700 + rnd(1400); r.pendKind = "botplay"; blog(r, "pend-botplay>t" + r.turn); }
+    else {
+      r.deadline = now() + 15000;
+      bcast(r, { t: "turn", turn: r.turn, counts: countsOf(r), us: r.us, them: r.them }, null);
+      blog(r, "turn>t" + r.turn);
+    }
+  }
+  return true;
+}
+function endHand(r) {
+  r.phase = "over";
+  var usW = r.us >= TARGET, kot = (r.us === 0 || r.them === 0);
+  r.hakem = r.leader;
+  bcast(r, { t: "handend", us: r.us, them: r.them, usW: usW, kot: kot, hakem: r.hakem }, null);
+  if (humanCount(r) > 0) { r.pendAt = now() + 6000; r.pendKind = "nexthand"; }
+}
+function tryMatch() {
+  var live = [];
+  for (var i = 0; i < QS.length; i++) { var c = CS[QS[i].cid]; if (c) { try { if (c.conn.readyState === 1) live.push(QS[i]); } catch (e) {} } }
+  QS = live.slice();
+  if (live.length >= 4) {
+    var members = QS.splice(0, 4);
+    QS = QS.slice(4);
+    var r = newRoom(true);
+    for (var k = 0; k < 4; k++) {
+      var cc = CS[members[k].cid];
+      if (!cc) continue;
+      dropQueue(cc.cid);
+      cc.room = r.rid; cc.seat = k;
+      r.seats[k] = cc.cid; r.names[k] = cc.name; r.bot[k] = false;
+    }
+    r.hakem = rnd(4);
+    for (var s2 = 0; s2 < 4; s2++) {
+      var c2 = CS[r.seats[s2]];
+      if (c2) sendTo(c2.conn, { t: "room", code: r.code, seat: s2, players: seatPlayers(r) });
+    }
+    startHand(r);
+  } else if (live.length > 0 && now() - live[0].at > 20000) {
+    var r2 = newRoom(true), n = Math.min(live.length, 4);
+    for (var m = 0; m < n; m++) {
+      var c3 = CS[live[m].cid];
+      dropQueue(live[m].cid);
+      c3.room = r2.rid; c3.seat = m;
+      r2.seats[m] = c3.cid; r2.names[m] = c3.name; r2.bot[m] = false;
+    }
+    QS = QS.filter(function (q) { return CS[q.cid] && CS[q.cid].room !== r2.rid; });
+    fillBots(r2);
+    r2.hakem = rnd(4);
+    for (var s3 = 0; s3 < 4; s3++) {
+      var c4 = CS[r2.seats[s3]];
+      if (c4) sendTo(c4.conn, { t: "room", code: r2.code, seat: s3, players: seatPlayers(r2) });
+    }
+    startHand(r2);
+  }
+}
+function seatPlayers(r) {
+  var out = [];
+  for (var i = 0; i < 4; i++) {
+    var cid = r.seats[i];
+    if (cid && CS[cid]) out.push({ name: CS[cid].name, av: CS[cid].avatar, bot: false });
+    else out.push({ name: r.names[i] || "بازیکن", av: "", bot: true });
+  }
+  return out;
+}
+function cleanName(s) {
+  s = String(s || "").slice(0, 14);
+  s = s.replace(/[<>"&]/g, "");
+  return s.trim() || "بازیکن";
+}
+
+self.onopen = function (e) {
+  var id = "c" + (nextId++);
+  CS[id] = { cid: id, conn: e.conn, name: "بازیکن", avatar: "", room: null, seat: -1, chatAt: 0 };
+  sendTo(e.conn, { t: "welcome", id: id });
+};
+self.onclose = function (e) {
+  var c = null;
+  for (var id in CS) if (CS[id].conn === e.conn) { c = CS[id]; break; }
+  if (!c) return;
+  dropQueue(c.cid);
+  if (c.room && RS[c.room]) {
+    var r = RS[c.room];
+    var s = c.seat;
+    r.seats[s] = null;
+    if (r.phase !== "lobby") { botTakeover(r, s); bcast(r, { t: "left", seat: s, name: c.name }, null); }
+    else bcast(r, lobbyInfo(r), null);
+  }
+  delete CS[c.cid];
+};
+self.onmessage = function (e) {
+  var c = null;
+  for (var id in CS) if (CS[id].conn === e.conn) { c = CS[id]; break; }
+  if (!c) return;
+  var m;
+  try { m = JSON.parse(typeof e.data === "string" ? e.data : ""); } catch (err) { return; }
+  if (!m || typeof m.t !== "string") return;
+  var r, s;
+  if (m.t === "hi") {
+    c.name = cleanName(m.name); c.avatar = (typeof m.avatar === "string" && m.avatar.indexOf("src/img/av") === 0) ? m.avatar : "";
+    return;
+  }
+  if (m.t === "queue") {
+    if (c.room) return;
+    dropQueue(c.cid);
+    QS.push({ cid: c.cid, at: now() });
+    tryMatch();
+    try { e.conn.send(JSON.stringify({ t: "queued", n: QS.length })); } catch (x) {}
+    return;
+  }
+  if (m.t === "mkroom") {
+    if (Object.keys(RS).length > 200) { sendTo(e.conn, { t: "err", msg: "سرور شلوغ است، کمی بعد تلاش کن" }); return; }
+    if (c.room) leaveRoom(c, true);
+    r = newRoom(false);
+    joinRoom(c, r);
+    sendTo(e.conn, { t: "roomcode", code: r.code, seat: 0, players: seatPlayers(r) });
+    return;
+  }
+  if (m.t === "join") {
+    var code = String(m.code || "").toUpperCase().slice(0, 4);
+    var found = null;
+    for (var rid in RS) if (RS[rid].code === code && RS[rid].phase === "lobby") { found = RS[rid]; break; }
+    if (!found) { sendTo(e.conn, { t: "err", msg: "کدی پیدا نشد" }); return; }
+    s = joinRoom(c, found);
+    if (s < 0) { sendTo(e.conn, { t: "err", msg: "میز پر است" }); return; }
+    sendTo(e.conn, { t: "roomcode", code: found.code, seat: s, players: seatPlayers(found) });
+    var full = true;
+    for (var f = 0; f < 4; f++) if (!found.seats[f]) full = false;
+    if (full) {
+      found.hakem = rnd(4);
+      for (var s4 = 0; s4 < 4; s4++) {
+        var c5 = CS[found.seats[s4]];
+        if (c5) sendTo(c5.conn, { t: "room", code: found.code, seat: s4, players: seatPlayers(found) });
+      }
+      startHand(found);
+    }
+    return;
+  }
+  if (m.t === "start") {
+    r = roomOf(c);
+    if (!r || r.phase !== "lobby" || r.seats[0] !== c.cid) return;
+    var hn = humanCount(r);
+    if (hn < 2) { sendTo(e.conn, { t: "err", msg: "حداقل ۲ نفر لازم است" }); return; }
+    fillBots(r);
+    r.hakem = rnd(4);
+    for (var s5 = 0; s5 < 4; s5++) {
+      var c6 = CS[r.seats[s5]];
+      if (c6) sendTo(c6.conn, { t: "room", code: r.code, seat: s5, players: seatPlayers(r) });
+    }
+    startHand(r);
+    return;
+  }
+  if (m.t === "trump") {
+    r = roomOf(c);
+    if (!r || r.phase !== "trump" || r.seats[r.hakem] !== c.cid) return;
+    r.idle[c.seat] = 0;
+    var su = String(m.suit || "");
+    if (su !== "S" && su !== "H" && su !== "D" && su !== "C") return;
+    setTrump(r, su);
+    return;
+  }
+  if (m.t === "play") {
+    r = roomOf(c);
+    if (!r || r.phase !== "play" || r.seats[r.turn] !== c.cid) return;
+    var cid2 = String(m.card || "");
+    if (!/^[SHDC](1[0-4]|[2-9])$/.test(cid2)) { sendTo(e.conn, { t: "err", msg: "کارت نامعتبر است" }); return; }
+    r.idle[c.seat] = 0;
+    if (!applyPlay(r, c.seat, cid2)) sendTo(e.conn, { t: "err", msg: "این کارت را نمی‌توانی بازی کنی" });
+    return;
+  }
+  if (m.t === "emoji" || m.t === "chat") {
+    r = roomOf(c);
+    if (!r) return;
+    if (now() - c.chatAt < 1500) return;
+    c.chatAt = now();
+    var txt = String(m.t === "emoji" ? m.e : m.m || "").slice(0, 60);
+    if (!txt) return;
+    bcast(r, { t: "chat", seat: c.seat, txt: txt, emoji: m.t === "emoji" }, null);
+    return;
+  }
+  if (m.t === "sync") {
+    r = roomOf(c);
+    if (!r || c.seat < 0) return;
+    sendTo(e.conn, { t: "state", phase: r.phase, hand: r.hands[c.seat], played: r.played, us: r.us, them: r.them, turn: r.turn, trump: r.trump, hakem: r.hakem, counts: countsOf(r) });
+    return;
+  }
+  if (m.t === "whereami") {
+    r = roomOf(c);
+    sendTo(e.conn, { t: "ami", inroom: !!r, phase: r ? r.phase : null, turn: r ? r.turn : -1, pend: r ? r.pendKind : null, dl: r && r.deadline ? Math.round((r.deadline - now()) / 1000) : null, bot: r ? r.bot.slice() : null, seats: r ? r.seats.map(function (x) { return !!x; }) : null, myseat: c.seat, playedN: r ? r.played.length : -1, hands: r ? countsOf(r) : null, blog: r ? r.log.slice() : null });
+    return;
+  }
+  if (m.t === "leave") {
+    dropQueue(c.cid);
+    if (c.room) leaveRoom(c, false);
+    else { try { e.conn.send(JSON.stringify({ t: "bye" })); } catch (x) {} }
+    return;
+  }
+};
+self.ontick = function () {
+  var t = now(), rid, r, i;
+  tryMatch();
+  for (rid in RS) {
+    r = RS[rid];
+    try {
+      if (humanCount(r) === 0) { delete RS[rid]; continue; }
+      if (r.pendKind && t >= r.pendAt) {
+        var k = r.pendKind;
+        r.pendKind = null; r.pendAt = 0;
+        if (k === "bottrump") { if (r.phase === "trump") { setTrump(r, aiTrump(r.hands[r.hakem])); blog(r, "fired-bottrump"); } }
+        else if (k === "doturn") { blog(r, "fired-doturn"); doTurn(r); }
+        else if (k === "botplay") { if (r.phase === "play" && r.bot[r.turn]) { var pc = aiPlay(r, r.turn); blog(r, "fired-botplay>t" + r.turn + "=" + pc); if (!applyPlay(r, r.turn, pc)) { var Vb = validIds(r.hands[r.turn], r.played.length ? r.played[0].id.charAt(0) : null); blog(r, "botplay-REJECTED,fallback=" + (Vb.length ? Vb[0] : "none")); if (Vb.length) applyPlay(r, r.turn, lowOf(Vb)); } } }
+        else if (k === "nexthand") { if (r.phase === "over" && humanCount(r) > 0) startHand(r); }
+      } else if (r.phase === "trump" && !r.bot[r.hakem] && r.deadline && t > r.deadline) {
+        r.deadline = 0;
+        var hc = CS[r.seats[r.hakem]];
+        if (hc) {
+          r.idle[r.hakem]++;
+          if (r.idle[r.hakem] >= 2) { kickIdle(r, r.hakem); }
+          else { setTrump(r, aiTrump(r.hands[r.hakem])); blog(r, "trump-timeout#" + r.idle[r.hakem]); }
+        }
+        else { r.bot[r.hakem] = true; r.pendAt = t + 800; r.pendKind = "bottrump"; blog(r, "hakem-gone>bot"); }
+      } else if (r.phase === "play" && !r.bot[r.turn] && r.deadline && t > r.deadline) {
+        r.deadline = 0;
+        var pc2 = CS[r.seats[r.turn]];
+        if (pc2) {
+          r.idle[r.turn]++;
+          if (r.idle[r.turn] >= 2) { kickIdle(r, r.turn); }
+          else { var smart = aiPlay(r, r.turn); if (!applyPlay(r, r.turn, smart, true)) { var V = validIds(r.hands[r.turn], r.played.length ? r.played[0].id.charAt(0) : null); if (V.length) applyPlay(r, r.turn, V[0], true); } blog(r, "turn-timeout>t" + r.turn + "#" + r.idle[r.turn] + "=" + smart); }
+        } else { r.bot[r.turn] = true; r.pendAt = t + 800; r.pendKind = "botplay"; blog(r, "player-gone>bot" + r.turn); }
+      }
+      // تور اطمینان: نوبت/حکم ربات هرگز نباید بی‌پند و بی‌ددلاین بماند
+      if (!r.pendKind && !r.deadline) {
+        if (r.phase === "trump" && r.bot[r.hakem]) { r.pendAt = t + 800; r.pendKind = "bottrump"; blog(r, "net-bottrump"); }
+        else if (r.phase === "play" && r.bot[r.turn]) { r.pendAt = t + 800; r.pendKind = "botplay"; blog(r, "net-botplay>t" + r.turn); }
+      }
+    } catch (err) { try { blog(r, "TICKERR:" + String(err && err.message || err).slice(0, 60)); } catch (e2) {} }
+  }
+};
+</script>
+<script src="offline-shim.js"></script>
+<script src="src/hakem.js"></script>
+
+</body>
+</html>
